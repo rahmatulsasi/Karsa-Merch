@@ -1,0 +1,125 @@
+@import url("../informasi pribadi/informasi_pribadi.css");
+
+.ulasan-box {
+  padding: 28px 32px;
+}
+
+.ulasan-heading {
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--profil-teal-primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ulasan-star-icon {
+  color: var(--profil-orange-btn);
+}
+
+.ulasan-sub-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 12px 0 24px;
+}
+
+.ulasan-back-arrow {
+  text-decoration: none;
+  color: var(--profil-teal-primary);
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+.ulasan-thin-line {
+  flex: 1;
+  border: none;
+  border-top: 1px solid var(--profil-border-soft);
+}
+
+.ulasan-prompt-title {
+  text-align: center;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--profil-text-dark);
+}
+
+.ulasan-short-line {
+  width: 300px;
+  max-width: 100%;
+  margin: 10px auto 16px;
+  border: none;
+  border-top: 1px solid var(--profil-border-soft);
+}
+
+.ulasan-stars-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.star-rate-btn {
+  background: transparent;
+  border: none;
+  font-size: 1.6rem;
+  color: #cbd5e1;
+  cursor: pointer;
+  transition: var(--profil-transition);
+}
+
+.star-rate-btn.is-selected {
+  color: var(--profil-orange-btn);
+  transform: scale(1.1);
+}
+
+.ulasan-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ulasan-label {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--profil-teal-primary);
+}
+
+.ulasan-form textarea {
+  width: 100%;
+  background-color: var(--profil-bg-page);
+  border: 1px solid var(--profil-border-soft);
+  border-radius: var(--profil-radius-sm);
+  padding: 12px 14px;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 0.88rem;
+  color: var(--profil-text-dark);
+  resize: vertical;
+}
+
+.ulasan-form textarea:focus {
+  outline: none;
+  background-color: var(--profil-white);
+  border-color: var(--profil-teal-primary);
+  box-shadow: 0 0 0 3px rgba(15, 76, 83, 0.12);
+}
+
+.ulasan-submit-btn {
+  margin-top: 12px;
+  width: 100%;
+  height: 44px;
+  background-color: var(--profil-orange-btn);
+  color: var(--profil-white);
+  border: none;
+  border-radius: var(--profil-radius-sm);
+  font-size: 0.94rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--profil-transition);
+}
+
+.ulasan-submit-btn:hover {
+  background-color: var(--profil-orange-hover);
+  transform: translateY(-2px);
+}

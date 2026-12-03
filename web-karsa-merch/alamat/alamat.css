@@ -1,0 +1,10 @@
+@import url("../informasi pribadi/informasi_pribadi.css");
+
+.profil-alamat-box {
+  width: 100%;
+}
+
+.profil-simpan-alamat-btn {
+  width: 100%;
+  margin-top: 8px;
+}

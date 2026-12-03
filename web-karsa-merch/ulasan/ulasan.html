@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ulasan - Karsa Merch Malang</title>
+  <link rel="stylesheet" href="ulasan.css">
+</head>
+<body>
+
+  <header class="profil-header" id="ulasanHeader">
+    <div class="profil-container profil-header-inner">
+      <a href="../Beranda sudah login/beranda_sudah_login.html" class="profil-brand-logo" aria-label="Karsa Merch">
+        <img src="../asset/logo.png" alt="Logo Karsa Merch" class="profil-nav-logo-img">
+      </a>
+
+      <nav class="profil-nav-links" aria-label="Navigasi Profil">
+        <a href="../produk/produk.html">Produk</a>
+        <a href="#ulasanFooter">Hubungi Kami</a>
+      </nav>
+
+      <div class="profil-search-box">
+        <span class="karsa-search-icon-wrap" aria-hidden="true"><svg class="karsa-nav-svg-search" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.65" y2="16.65"></line></svg></span>
+        <input type="search" id="ulasanSearchInput" placeholder="Cari produk atau kategori..." aria-label="Cari produk atau kategori">
+      </div>
+
+      <div class="profil-header-actions">
+        <a href="../keranjang/keranjang.html" class="profil-cart-link" aria-label="Keranjang Belanja">
+          <svg class="karsa-nav-svg-cart" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"></circle><circle cx="18" cy="20" r="1.4"></circle><path d="M2.5 3.5h3l2.2 11.2a1.6 1.6 0 0 0 1.6 1.3h8.4a1.6 1.6 0 0 0 1.55-1.2L21 7.5H6.2"></path></svg>
+          <span class="profil-cart-badge karsa-cart-badge-sync">0</span>
+        </a>
+        <a href="../informasi pribadi/informasi_pribadi.html" class="profil-avatar-btn" aria-label="Profil Saya"><svg class="karsa-nav-svg-profile" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.4"></circle><path d="M5.5 19.2a6.8 6.8 0 0 1 13 0"></path></svg></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="profil-main">
+    <div class="profil-container">
+      <h1 class="profil-page-title">Ulasan</h1>
+
+      <div class="profil-layout">
+        <aside class="profil-sidebar" aria-label="Menu Profil">
+          <div class="profil-sidebar-avatar">
+            <span>Profil</span>
+          </div>
+
+          <a href="../informasi pribadi/informasi_pribadi.html" class="profil-menu-item">Informasi Pribadi</a>
+          <a href="../alamat/alamat.html" class="profil-menu-item">Alamat</a>
+          <a href="../pesanan_saya/pesanan_saya.html" class="profil-menu-item">Pesanan Saya</a>
+          <a href="ulasan.html" class="profil-menu-item is-active">Ulasan</a>
+          <hr class="profil-divider">
+          <button type="button" class="profil-logout-btn" id="openLogoutModalBtn">Log Out</button>
+        </aside>
+
+        <section class="profil-box ulasan-box" aria-label="Berikan Ulasan">
+          <div class="ulasan-top-bar">
+            <h2 class="ulasan-heading">Berikan Ulasan <span class="ulasan-star-icon" aria-hidden="true">&#9733;</span></h2>
+          </div>
+
+          <div class="ulasan-sub-row">
+            <a href="../pesanan_saya/pesanan_saya.html" class="ulasan-back-arrow" aria-label="Kembali ke Pesanan Saya">&larr;</a>
+            <hr class="ulasan-thin-line">
+          </div>
+
+          <p class="ulasan-prompt-title">Bagaimana Pengalamanmu?</p>
+          <hr class="ulasan-short-line">
+
+          <div class="ulasan-stars-row" id="ulasanStarsRow" role="group" aria-label="Rating Bintang">
+            <button type="button" class="star-rate-btn is-selected" data-star="1" aria-label="Bintang 1">&#9733;</button>
+            <button type="button" class="star-rate-btn" data-star="2" aria-label="Bintang 2">&#9733;</button>
+            <button type="button" class="star-rate-btn" data-star="3" aria-label="Bintang 3">&#9733;</button>
+            <button type="button" class="star-rate-btn" data-star="4" aria-label="Bintang 4">&#9733;</button>
+            <button type="button" class="star-rate-btn" data-star="5" aria-label="Bintang 5">&#9733;</button>
+          </div>
+
+          <form id="ulasanForm" class="ulasan-form">
+            <label for="ulasanTextarea" class="ulasan-label">Ulasan</label>
+            <textarea id="ulasanTextarea" rows="6" placeholder="Tuliskan pengalaman Anda menggunakan layanan Karsa Merch..."></textarea>
+
+            <button type="submit" class="ulasan-submit-btn">Kirim Ulasan</button>
+            <p class="profil-feedback" id="ulasanFeedback"></p>
+          </form>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <div class="logout-overlay" id="logoutModalOverlay" role="dialog" aria-modal="true" aria-labelledby="logoutQuestionText" aria-hidden="true">
+    <div class="logout-outer-peach">
+      <div class="logout-inner-card">
+        <p class="logout-question" id="logoutQuestionText">Apakah yakin anda ingin keluar dari akun ini?</p>
+        <div class="logout-btn-group">
+          <button type="button" class="logout-btn-ya" id="confirmLogoutYesBtn">Ya</button>
+          <button type="button" class="logout-btn-tidak" id="cancelLogoutNoBtn">Tidak</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="profil-footer" id="ulasanFooter">
+    <div class="profil-container profil-footer-grid">
+      <div class="profil-footer-brand">
+        <a href="../Beranda sudah login/beranda_sudah_login.html" class="profil-footer-logo" aria-label="Karsa Merch">
+          <img src="../asset/logo.png" alt="Logo Karsa Merch" class="profil-footer-logo-img">
+        </a>
+        <p>Karsa Merch adalah layanan digital printing online terpercaya yang melayani berbagai kebutuhan cetak Anda dengan kualitas terbaik dan harga terjangkau.</p>
+      </div>
+
+      <div class="profil-footer-col">
+        <h4>Kategori Produk</h4>
+        <ul>
+          <li><a href="../produk/produk.html?kategori=pakaian">Pakaian</a></li>
+          <li><a href="../produk/produk.html?kategori=tas-aksesoris">Tas &amp; Aksesoris</a></li>
+          <li><a href="../produk/produk.html?kategori=peralatan-minum-makanan">Peralatan Minum &amp; Makanan</a></li>
+          <li><a href="../produk/produk.html?kategori=atk">ATK</a></li>
+        </ul>
+      </div>
+
+      <div class="profil-footer-col">
+        <h4>Layanan Pelanggan</h4>
+        <ul>
+          <li><a href="../Beranda sudah login/beranda_sudah_login.html">Cara Order</a></li>
+          <li><a href="../Beranda sudah login/beranda_sudah_login.html">Panduan Desain</a></li>
+          <li><a href="../Beranda sudah login/beranda_sudah_login.html">Syarat &amp; Ketentuan</a></li>
+          <li><a href="../Beranda sudah login/beranda_sudah_login.html">Kebijakan Privasi</a></li>
+          <li><a href="../Beranda sudah login/beranda_sudah_login.html">FAQ</a></li>
+          <li><a href="../pesanan_saya/pesanan_saya.html">Lacak Pesanan</a></li>
+          <li><a href="#ulasanFooter">Hubungi Kami</a></li>
+        </ul>
+      </div>
+
+      <div class="profil-footer-col">
+        <h4>Tentang Kami</h4>
+        <ul>
+          <li><a href="../Beranda sudah login/beranda_sudah_login.html">Tentang Perusahaan</a></li>
+          <li><a href="#ulasanFooter">Cabang Lokasi</a></li>
+          <li><a href="../Beranda sudah login/beranda_sudah_login.html">Blog</a></li>
+          <li><a href="../Beranda sudah login/beranda_sudah_login.html">Karir</a></li>
+        </ul>
+        <h4 class="profil-sub-heading">Jam Layanan</h4>
+        <p class="profil-footer-note">Senin - Jumat:<br>08.00 - 20.00</p>
+        <p class="profil-footer-note">Sabtu - Minggu:<br>09.00 - 20.00</p>
+        <p class="profil-footer-note">Libur Nasional<br>Tetap Buka</p>
+      </div>
+
+      <div class="profil-footer-col">
+        <h4>Hubungi Kami</h4>
+        <p class="profil-footer-note">- Karsa Merch Malang<br>Jl. Suropati Purwantoro, Blimbing</p>
+        <p class="profil-footer-note">- 081234567890</p>
+        <p class="profil-footer-note">- halo@karsamerch.id</p>
+      </div>
+    </div>
+
+    <div class="profil-container profil-footer-bottom">
+      <span>Jasa Pengiriman</span>
+      <span>Metode Pembayaran</span>
+    </div>
+  </footer>
+
+  <script src="../karsa_app.js"></script>
+  <script src="ulasan.js"></script>
+</body>
+</html>

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Semua Produk - Karsa Merch Malang</title>
+  <link rel="stylesheet" href="produk.css">
+</head>
+<body>
+
+  <header class="katalog-header" id="katalogTop">
+    <div class="katalog-container katalog-header-inner">
+      <a href="../Beranda/beranda.html" class="katalog-brand-logo" id="katalogLogoLink" aria-label="Karsa Merch">
+        <img src="../asset/logo.png" alt="Logo Karsa Merch" class="katalog-nav-logo-img">
+      </a>
+
+      <nav class="katalog-nav-links" aria-label="Navigasi Utama">
+        <a href="produk.html" class="is-current">Produk</a>
+        <a href="#katalogFooter">Hubungi Kami</a>
+      </nav>
+
+      <div class="katalog-search-box">
+        <span class="karsa-search-icon-wrap" aria-hidden="true"><svg class="karsa-nav-svg-search" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.65" y2="16.65"></line></svg></span>
+        <input type="search" id="katalogSearchInput" placeholder="Cari produk atau kategori..." aria-label="Cari produk">
+      </div>
+
+      <div class="katalog-header-actions">
+        <a href="../keranjang/keranjang.html" class="katalog-cart-link" aria-label="Keranjang Belanja">
+          <svg class="karsa-nav-svg-cart" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"></circle><circle cx="18" cy="20" r="1.4"></circle><path d="M2.5 3.5h3l2.2 11.2a1.6 1.6 0 0 0 1.6 1.3h8.4a1.6 1.6 0 0 0 1.55-1.2L21 7.5H6.2"></path></svg>
+          <span class="katalog-cart-badge" id="katalogCartCount">0</span>
+        </a>
+        <a href="../Login/login.html" class="katalog-login-btn" id="katalogGuestBtn">Login</a>
+        <a href="../informasi pribadi/informasi_pribadi.html" class="katalog-profile-link" id="katalogMemberLink" aria-label="Profil Saya"><svg class="karsa-nav-svg-profile" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.4"></circle><path d="M5.5 19.2a6.8 6.8 0 0 1 13 0"></path></svg></a>
+      </div>
+    </div>
+  </header>
+
+  <section class="katalog-filter-bar" aria-label="Filter Kategori Produk">
+    <div class="katalog-container katalog-filter-inner">
+      <button type="button" class="filter-pill is-active" data-filter="semua">Semua</button>
+      <button type="button" class="filter-pill" data-filter="pakaian">Pakaian</button>
+      <button type="button" class="filter-pill" data-filter="tas-aksesoris">Tas &amp; Aksesoris</button>
+      <button type="button" class="filter-pill" data-filter="peralatan-minum-makanan">Peralatan Minum &amp; Makanan</button>
+      <button type="button" class="filter-pill" data-filter="atk">ATK</button>
+    </div>
+  </section>
+
+  <main class="katalog-main">
+    <div class="katalog-container">
+      <div class="katalog-head-row">
+        <h1 class="katalog-title" id="katalogHeading">Semua Produk Karsa Merch</h1>
+        <p class="katalog-subtitle">Pilih merchandise custom berkualitas untuk kebutuhan acara, komunitas, maupun kantor Anda.</p>
+      </div>
+
+      <div class="katalog-grid" id="katalogGrid">
+        <article class="katalog-card" data-product="Kipas Tangan Lipat" data-category="tas-aksesoris">
+          <a href="../produk_kipas_lipat/produk_kipas_lipat.html" class="katalog-card-link">
+            <div class="katalog-card-img">
+              <img src="../asset/kipas.jpg" alt="Kipas Tangan Lipat">
+            </div>
+            <div class="katalog-card-info">
+              <h3>Kipas Tangan Lipat</h3>
+              <p class="katalog-price">Rp. 20.000</p>
+            </div>
+          </a>
+          <div class="katalog-actions-bar">
+            <a href="../keranjang/keranjang.html" class="katalog-cart-btn" aria-label="Tambah Kipas Tangan Lipat ke keranjang">&#128722;</a>
+            <a href="../produk_kipas_lipat/produk_kipas_lipat.html" class="katalog-order-btn">Pesan Sekarang</a>
+          </div>
+        </article>
+
+        <article class="katalog-card" data-product="Karsa Pulpen Metal / Bulpoin Metal" data-category="atk">
+          <a href="../produk_bulpoin_metal/produk_bulpoin_metal.html" class="katalog-card-link">
+            <div class="katalog-card-img">
+              <img src="../asset/bolpoin.jpg" alt="Bulpoin Metal">
+            </div>
+            <div class="katalog-card-info">
+              <h3>Bulpoin Metal</h3>
+              <p class="katalog-price">Rp. 15.000</p>
+            </div>
+          </a>
+          <div class="katalog-actions-bar">
+            <a href="../keranjang/keranjang.html" class="katalog-cart-btn" aria-label="Tambah Bulpoin Metal ke keranjang">&#128722;</a>
+            <a href="../produk_bulpoin_metal/produk_bulpoin_metal.html" class="katalog-order-btn">Pesan Sekarang</a>
+          </div>
+        </article>
+
+        <article class="katalog-card" data-product="Kantong Serbaguna" data-category="tas-aksesoris">
+          <a href="../produk_kantong_serbaguna/produk_kantong_serbaguna.html" class="katalog-card-link">
+            <div class="katalog-card-img">
+              <img src="../asset/kantong.jpg" alt="Kantong Serbaguna">
+            </div>
+            <div class="katalog-card-info">
+              <h3>Kantong Serbaguna</h3>
+              <p class="katalog-price">Rp. 25.000</p>
+            </div>
+          </a>
+          <div class="katalog-actions-bar">
+            <a href="../keranjang/keranjang.html" class="katalog-cart-btn" aria-label="Tambah Kantong Serbaguna ke keranjang">&#128722;</a>
+            <a href="../produk_kantong_serbaguna/produk_kantong_serbaguna.html" class="katalog-order-btn">Pesan Sekarang</a>
+          </div>
+        </article>
+
+        <article class="katalog-card" data-product="Handuk" data-category="pakaian">
+          <a href="../produk_handuk/produk_handuk.html" class="katalog-card-link">
+            <div class="katalog-card-img">
+              <img src="../asset/handuk.jpg" alt="Handuk">
+            </div>
+            <div class="katalog-card-info">
+              <h3>Handuk</h3>
+              <p class="katalog-price">Rp. 25.000</p>
+            </div>
+          </a>
+          <div class="katalog-actions-bar">
+            <a href="../keranjang/keranjang.html" class="katalog-cart-btn" aria-label="Tambah Handuk ke keranjang">&#128722;</a>
+            <a href="../produk_handuk/produk_handuk.html" class="katalog-order-btn">Pesan Sekarang</a>
+          </div>
+        </article>
+
+        <article class="katalog-card" data-product="Kaos Polos" data-category="pakaian">
+          <a href="../produk_kaos_polos/produk_kaos_polos.html" class="katalog-card-link">
+            <div class="katalog-card-img">
+              <img src="../asset/kaos-polos.jpeg" alt="Kaos Polos">
+            </div>
+            <div class="katalog-card-info">
+              <h3>Kaos Polos</h3>
+              <p class="katalog-price">Rp. 55.000</p>
+            </div>
+          </a>
+          <div class="katalog-actions-bar">
+            <a href="../keranjang/keranjang.html" class="katalog-cart-btn" aria-label="Tambah Kaos Polos ke keranjang">&#128722;</a>
+            <a href="../produk_kaos_polos/produk_kaos_polos.html" class="katalog-order-btn">Pesan Sekarang</a>
+          </div>
+        </article>
+
+        <article class="katalog-card" data-product="Gantungan Kunci" data-category="tas-aksesoris">
+          <a href="../produk_gantungan_kunci/produk_gantungan_kunci.html" class="katalog-card-link">
+            <div class="katalog-card-img">
+              <img src="../asset/gantungan-kunci.jpg" alt="Gantungan Kunci">
+            </div>
+            <div class="katalog-card-info">
+              <h3>Gantungan Kunci</h3>
+              <p class="katalog-price">Rp. 15.000</p>
+            </div>
+          </a>
+          <div class="katalog-actions-bar">
+            <a href="../keranjang/keranjang.html" class="katalog-cart-btn" aria-label="Tambah Gantungan Kunci ke keranjang">&#128722;</a>
+            <a href="../produk_gantungan_kunci/produk_gantungan_kunci.html" class="katalog-order-btn">Pesan Sekarang</a>
+          </div>
+        </article>
+
+        <article class="katalog-card" data-product="Buku Catatan Hard Cover" data-category="atk">
+          <a href="../produk_buku_catatan/produk_buku_catatan.html" class="katalog-card-link">
+            <div class="katalog-card-img">
+              <img src="../asset/buku.jpg" alt="Buku Catatan Hard Cover">
+            </div>
+            <div class="katalog-card-info">
+              <h3>Buku Catatan Hard Cover</h3>
+              <p class="katalog-price">Rp. 35.000</p>
+            </div>
+          </a>
+          <div class="katalog-actions-bar">
+            <a href="../keranjang/keranjang.html" class="katalog-cart-btn" aria-label="Tambah Buku Catatan Hard Cover ke keranjang">&#128722;</a>
+            <a href="../produk_buku_catatan/produk_buku_catatan.html" class="katalog-order-btn">Pesan Sekarang</a>
+          </div>
+        </article>
+
+        <article class="katalog-card" data-product="Mug Enamel" data-category="peralatan-minum-makanan">
+          <a href="../produk_mug_enamel/produk_mug_enamel.html" class="katalog-card-link">
+            <div class="katalog-card-img">
+              <img src="../asset/mug.jpeg" alt="Mug Enamel">
+            </div>
+            <div class="katalog-card-info">
+              <h3>Mug Enamel</h3>
+              <p class="katalog-price">Rp. 25.000</p>
+            </div>
+          </a>
+          <div class="katalog-actions-bar">
+            <a href="../keranjang/keranjang.html" class="katalog-cart-btn" aria-label="Tambah Mug Enamel ke keranjang">&#128722;</a>
+            <a href="../produk_mug_enamel/produk_mug_enamel.html" class="katalog-order-btn">Pesan Sekarang</a>
+          </div>
+        </article>
+      </div>
+
+      <p class="katalog-empty-msg" id="katalogEmptyMsg">Belum ada produk pada kategori atau kata kunci ini.</p>
+    </div>
+  </main>
+
+  <footer class="katalog-footer" id="katalogFooter">
+    <div class="katalog-container katalog-footer-grid">
+      <div class="katalog-footer-brand">
+        <a href="../Beranda/beranda.html" class="katalog-footer-logo" id="katalogFooterLogoLink" aria-label="Karsa Merch">
+          <img src="../asset/logo.png" alt="Logo Karsa Merch" class="katalog-footer-logo-img">
+        </a>
+        <p>Karsa Merch adalah layanan digital printing online terpercaya yang melayani berbagai kebutuhan cetak Anda dengan kualitas terbaik dan harga terjangkau.</p>
+      </div>
+      <div class="katalog-footer-col">
+        <h4>Kategori Produk</h4>
+        <ul>
+          <li><a href="produk.html?kategori=pakaian">Pakaian</a></li>
+          <li><a href="produk.html?kategori=tas-aksesoris">Tas &amp; Aksesoris</a></li>
+          <li><a href="produk.html?kategori=peralatan-minum-makanan">Peralatan Minum &amp; Makanan</a></li>
+          <li><a href="produk.html?kategori=atk">ATK</a></li>
+        </ul>
+      </div>
+      <div class="katalog-footer-col">
+        <h4>Layanan Pelanggan</h4>
+        <ul>
+          <li><a href="../Beranda/beranda.html">Cara Order</a></li>
+          <li><a href="../pesanan_saya/pesanan_saya.html">Lacak Pesanan</a></li>
+          <li><a href="#katalogFooter">Hubungi Kami</a></li>
+        </ul>
+      </div>
+      <div class="katalog-footer-col">
+        <h4>Hubungi Kami</h4>
+        <p class="katalog-footer-note">- Karsa Merch Malang<br>Jl. Suropati Purwantoro, Blimbing</p>
+        <p class="katalog-footer-note">- 081234567890</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../karsa_app.js"></script>
+  <script src="produk.js"></script>
+</body>
+</html>

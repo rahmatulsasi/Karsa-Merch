@@ -1,0 +1,721 @@
+:root {
+  --karsa-green: #0f4c53;
+  --karsa-green-soft: #e8efe9;
+  --karsa-cream: #faf6f0;
+  --karsa-cream-muted: #f2ebe1;
+  --karsa-terracotta: #e65f2b;
+  --karsa-terracotta-hover: #cc4d1d;
+  --karsa-text-dark: #1e293b;
+  --karsa-text-muted: #5c6b6d;
+  --karsa-border: #e5ddd2;
+  --karsa-white: #ffffff;
+  --karsa-shadow-sm: 0 4px 16px rgba(15, 76, 83, 0.06);
+  --karsa-radius-sm: 8px;
+  --karsa-radius-md: 12px;
+  --karsa-radius-lg: 16px;
+  --karsa-transition: all 0.3s ease;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--karsa-cream);
+  color: var(--karsa-text-dark);
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4,
+.keranjang-page-title,
+.keranjang-box-title {
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.keranjang-container {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Navbar */
+.keranjang-header {
+  background-color: rgba(250, 246, 240, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--karsa-border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.keranjang-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 74px;
+}
+
+.keranjang-brand-logo {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  transition: var(--karsa-transition);
+}
+
+.keranjang-brand-logo:hover {
+  transform: scale(1.03);
+}
+
+.keranjang-nav-logo-img {
+  height: 50px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.keranjang-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.keranjang-nav-links a {
+  text-decoration: none;
+  color: var(--karsa-text-dark);
+  font-size: 0.92rem;
+  font-weight: 600;
+  transition: var(--karsa-transition);
+}
+
+.keranjang-nav-links a:hover {
+  color: var(--karsa-terracotta);
+}
+
+.keranjang-search-box {
+  flex: 1;
+  max-width: 440px;
+  display: flex;
+  align-items: center;
+  background-color: var(--karsa-white);
+  border: 1px solid var(--karsa-border);
+  border-radius: 999px;
+  padding: 8px 16px;
+  gap: 10px;
+}
+
+.keranjang-search-box input {
+  width: 100%;
+  border: none;
+  outline: none;
+  font-size: 0.86rem;
+  background: transparent;
+}
+
+.keranjang-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.keranjang-cart-link {
+  position: relative;
+  text-decoration: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--karsa-cream-muted);
+  border: 1px solid var(--karsa-border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  color: var(--karsa-green);
+  transition: var(--karsa-transition);
+}
+
+.keranjang-cart-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  background-color: var(--karsa-terracotta);
+  color: var(--karsa-white);
+  font-size: 0.68rem;
+  font-weight: 700;
+  min-width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+}
+
+.keranjang-cart-link:hover {
+  background-color: var(--karsa-green-soft);
+  color: var(--karsa-terracotta);
+  transform: scale(1.06);
+}
+
+.keranjang-profile-link {
+  text-decoration: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--karsa-green);
+  color: var(--karsa-white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+  transition: var(--karsa-transition);
+}
+
+.keranjang-profile-link:hover {
+  background-color: var(--karsa-terracotta);
+  transform: scale(1.06);
+}
+
+/* Main Keranjang */
+.keranjang-main {
+  padding: 32px 0 56px;
+}
+
+.keranjang-page-title {
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: var(--karsa-green);
+  margin-bottom: 24px;
+}
+
+.keranjang-box {
+  background-color: var(--karsa-white);
+  border: 1px solid var(--karsa-border);
+  border-radius: var(--karsa-radius-lg);
+  padding: 28px;
+  min-height: 480px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--karsa-shadow-sm);
+}
+
+.keranjang-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.keranjang-box-title {
+  font-size: 1.25rem;
+  color: var(--karsa-green);
+}
+
+.keranjang-hapus-semua-btn {
+  background-color: transparent;
+  color: var(--karsa-terracotta);
+  border: 1px solid var(--karsa-terracotta);
+  border-radius: var(--karsa-radius-sm);
+  padding: 6px 14px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--karsa-transition);
+}
+
+.keranjang-hapus-semua-btn:hover {
+  background-color: var(--karsa-terracotta);
+  color: var(--karsa-white);
+}
+
+.keranjang-hr {
+  border: none;
+  border-top: 1px solid var(--karsa-border);
+  margin: 16px 0 14px;
+}
+
+.keranjang-table-head {
+  display: grid;
+  grid-template-columns: 120px 2fr 90px 120px 120px 100px;
+  gap: 12px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--karsa-text-muted);
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--karsa-border);
+  margin-bottom: 16px;
+}
+
+.keranjang-items-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+
+.keranjang-row-card {
+  background-color: var(--karsa-cream);
+  border: 1px solid var(--karsa-border);
+  border-radius: var(--karsa-radius-md);
+  padding: 14px 16px;
+  display: grid;
+  grid-template-columns: 120px 2fr 90px 120px 120px 100px;
+  gap: 12px;
+  align-items: center;
+  font-size: 0.88rem;
+  transition: var(--karsa-transition);
+}
+
+.keranjang-row-card:hover {
+  border-color: var(--karsa-green);
+}
+
+.keranjang-thumb-box {
+  width: 96px;
+  height: 64px;
+  background-color: var(--karsa-cream-muted);
+  border: 1px solid var(--karsa-border);
+  border-radius: var(--karsa-radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.76rem;
+  color: var(--karsa-green);
+  overflow: hidden;
+}
+
+.keranjang-thumb-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.keranjang-prod-meta {
+  display: block;
+  font-size: 0.76rem;
+  color: var(--karsa-text-muted);
+  margin-top: 2px;
+}
+
+.keranjang-checkout-btn.is-disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.keranjang-qty-input {
+  width: 64px;
+  height: 36px;
+  border: 1px solid var(--karsa-border);
+  border-radius: var(--karsa-radius-sm);
+  padding: 4px 8px;
+  text-align: center;
+  background-color: var(--karsa-white);
+}
+
+.keranjang-hapus-item-btn {
+  background-color: transparent;
+  color: var(--karsa-terracotta);
+  border: 1px solid var(--karsa-terracotta);
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--karsa-transition);
+}
+
+.keranjang-hapus-item-btn:hover {
+  background-color: var(--karsa-terracotta);
+  color: var(--karsa-white);
+}
+
+.keranjang-empty-msg {
+  font-size: 0.88rem;
+  color: var(--karsa-text-muted);
+  padding: 20px 0;
+}
+
+.keranjang-bottom-bar {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--karsa-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.keranjang-grand-total {
+  font-size: 1.05rem;
+  color: var(--karsa-green);
+}
+
+.keranjang-checkout-btn {
+  text-decoration: none;
+  background-color: var(--karsa-terracotta);
+  color: var(--karsa-white);
+  border-radius: var(--karsa-radius-sm);
+  padding: 10px 28px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  box-shadow: 0 4px 14px rgba(230, 95, 43, 0.24);
+  transition: var(--karsa-transition);
+}
+
+.keranjang-checkout-btn:hover {
+  background-color: var(--karsa-terracotta-hover);
+  transform: translateY(-2px);
+}
+
+/* Footer */
+.keranjang-footer {
+  background-color: var(--karsa-green);
+  color: var(--karsa-cream);
+  padding: 48px 0 32px;
+  border-top: 4px solid var(--karsa-terracotta);
+}
+
+.keranjang-footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1.1fr 1.2fr;
+  gap: 28px;
+}
+
+.keranjang-footer-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  background-color: var(--karsa-cream);
+  padding: 10px 18px;
+  border-radius: var(--karsa-radius-md);
+  margin-bottom: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+  transition: var(--karsa-transition);
+}
+
+.keranjang-footer-logo:hover {
+  background-color: var(--karsa-white);
+  transform: translateY(-2px);
+}
+
+.keranjang-footer-logo-img {
+  height: 82px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.keranjang-footer-brand p {
+  font-size: 0.8rem;
+  color: rgba(250, 246, 240, 0.85);
+}
+
+.keranjang-footer-col h4 {
+  font-size: 0.94rem;
+  color: var(--karsa-white);
+  margin-bottom: 12px;
+}
+
+.keranjang-sub-heading {
+  margin-top: 16px;
+}
+
+.keranjang-footer-col ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.keranjang-footer-col a {
+  text-decoration: none;
+  color: rgba(250, 246, 240, 0.82);
+  font-size: 0.8rem;
+  transition: var(--karsa-transition);
+}
+
+.keranjang-footer-col a:hover {
+  color: var(--karsa-terracotta);
+  padding-left: 4px;
+}
+
+.keranjang-footer-note {
+  font-size: 0.8rem;
+  color: rgba(250, 246, 240, 0.85);
+  margin-bottom: 6px;
+}
+
+.keranjang-footer-bottom {
+  margin-top: 32px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(250, 246, 240, 0.16);
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+@media (max-width: 992px) {
+  .keranjang-table-head {
+    display: none;
+  }
+
+  .keranjang-row-card {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .keranjang-footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .keranjang-header-inner {
+    flex-wrap: wrap;
+    padding: 12px 0;
+  }
+
+  .keranjang-nav-logo-img {
+    height: 44px;
+  }
+
+  .keranjang-footer-logo-img {
+    height: 72px;
+  }
+
+  .keranjang-search-box {
+    order: 4;
+    flex-basis: 100%;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .keranjang-row-card,
+  .keranjang-footer-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* === Clean Minimalist Navbar & Search Bar (The Karsa Palette) === */
+.beranda-header,
+.katalog-header,
+.keranjang-header,
+.pesanan-header,
+.profil-header,
+.produk-header {
+  background-color: rgba(250, 246, 240, 0.94);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid #eae2d7;
+}
+
+.beranda-header-inner,
+.katalog-header-inner,
+.keranjang-header-inner,
+.pesanan-header-inner,
+.profil-header-inner,
+.produk-header-inner {
+  min-height: 70px;
+}
+
+.beranda-nav-links a,
+.katalog-nav-links a,
+.keranjang-nav-links a,
+.pesanan-nav-links a,
+.profil-nav-links a,
+.produk-nav-links a {
+  color: #0f4c53;
+  font-weight: 500;
+  font-size: 0.92rem;
+  letter-spacing: 0.1px;
+}
+
+.beranda-nav-links a:hover,
+.katalog-nav-links a:hover,
+.katalog-nav-links a.is-current,
+.keranjang-nav-links a:hover,
+.pesanan-nav-links a:hover,
+.profil-nav-links a:hover,
+.produk-nav-links a:hover {
+  color: #e07a5f;
+}
+
+/* Search Bar Minimalis & Clean */
+.beranda-search-box,
+.katalog-search-box,
+.keranjang-search-box,
+.pesanan-search-box,
+.profil-search-box,
+.produk-search-box {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 999px;
+  padding: 8px 16px;
+  gap: 10px;
+  box-shadow: none;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.beranda-search-box:focus-within,
+.katalog-search-box:focus-within,
+.keranjang-search-box:focus-within,
+.pesanan-search-box:focus-within,
+.profil-search-box:focus-within,
+.produk-search-box:focus-within {
+  border-color: #cbd5e1;
+  box-shadow: 0 0 0 3px rgba(15, 76, 83, 0.06);
+}
+
+.karsa-search-icon-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #94a3b8;
+  background: transparent;
+  flex-shrink: 0;
+}
+
+.karsa-nav-svg-search {
+  display: block;
+  width: 16px;
+  height: 16px;
+  color: #94a3b8;
+}
+
+.beranda-search-box input,
+.katalog-search-box input,
+.keranjang-search-box input,
+.pesanan-search-box input,
+.profil-search-box input,
+.produk-search-box input {
+  font-weight: 400;
+  color: #334155;
+  font-size: 0.88rem;
+}
+
+.beranda-search-box input::placeholder,
+.katalog-search-box input::placeholder,
+.keranjang-search-box input::placeholder,
+.pesanan-search-box input::placeholder,
+.profil-search-box input::placeholder,
+.produk-search-box input::placeholder {
+  color: #94a3b8;
+  font-weight: 400;
+}
+
+/* Ikon Keranjang & Profil Minimalis Outline */
+.beranda-cart-link,
+.katalog-cart-link,
+.keranjang-cart-link,
+.pesanan-cart-link,
+.profil-cart-link,
+.produk-cart-link {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background-color: transparent;
+  border: 1px solid transparent;
+  color: #0f4c53;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.beranda-cart-link:hover,
+.katalog-cart-link:hover,
+.keranjang-cart-link:hover,
+.pesanan-cart-link:hover,
+.profil-cart-link:hover,
+.produk-cart-link:hover {
+  background-color: rgba(15, 76, 83, 0.07);
+  color: #e07a5f;
+  transform: scale(1.05);
+}
+
+.beranda-cart-badge,
+.katalog-cart-badge,
+.keranjang-cart-badge,
+.pesanan-cart-badge,
+.profil-cart-badge,
+.produk-cart-badge {
+  position: absolute;
+  top: -1px;
+  right: -2px;
+  background-color: #d96b43;
+  color: #ffffff;
+  font-size: 0.65rem;
+  font-weight: 700;
+  min-width: 17px;
+  height: 17px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+  line-height: 1;
+}
+
+.beranda-profile-link,
+.katalog-profile-link,
+.keranjang-profile-link,
+.pesanan-profile-link,
+.profil-avatar-btn,
+.produk-profile-link {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: transparent;
+  border: 1.5px solid #0f4c53;
+  color: #0f4c53;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.beranda-profile-link:hover,
+.katalog-profile-link:hover,
+.keranjang-profile-link:hover,
+.pesanan-profile-link:hover,
+.profil-avatar-btn:hover,
+.produk-profile-link:hover {
+  background-color: #e8efe9;
+  border-color: #e07a5f;
+  color: #e07a5f;
+  transform: scale(1.05);
+}
+
+.karsa-nav-svg-cart,
+.karsa-nav-svg-profile {
+  display: block;
+}
+
+/* === Sinkronisasi Foto Profil Bulat di Ikon Akun Navbar === */
+.beranda-profile-link.has-avatar-photo,
+.katalog-profile-link.has-avatar-photo,
+.keranjang-profile-link.has-avatar-photo,
+.pesanan-profile-link.has-avatar-photo,
+.profil-avatar-btn.has-avatar-photo,
+.produk-profile-link.has-avatar-photo {
+  padding: 0;
+  overflow: hidden;
+  border: 1.5px solid #0f4c53;
+  background-color: #faf6f0;
+}
+
+.karsa-nav-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+}

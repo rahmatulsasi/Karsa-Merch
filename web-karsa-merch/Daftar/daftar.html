@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daftar Akun - Karsa Merch Malang</title>
+  <link rel="stylesheet" href="daftar.css">
+</head>
+<body>
+
+  <div class="auth-page-wrapper">
+    <div class="auth-card">
+      <div class="auth-visual-panel">
+        <img src="../asset/login, beranda.jpeg" alt="Karsa Merch Malang" class="auth-visual-img">
+      </div>
+
+      <div class="auth-form-panel">
+        <a href="../Beranda/beranda.html" class="auth-back-home">&larr; Kembali ke Beranda</a>
+
+        <h1 class="auth-title">Daftar Akun Baru</h1>
+        <p class="auth-subtitle">Lengkapi data diri untuk membuat akun</p>
+
+        <form id="registerForm">
+          <div class="auth-form-group">
+            <label for="registerName">Nama Lengkap</label>
+            <input type="text" id="registerName" name="registerName" required>
+          </div>
+
+          <div class="auth-form-group">
+            <label for="registerPhone">No Telpon/WA</label>
+            <input type="tel" id="registerPhone" name="registerPhone" required>
+          </div>
+
+          <div class="auth-form-group">
+            <label for="registerEmail">Email</label>
+            <input type="email" id="registerEmail" name="registerEmail" required>
+          </div>
+
+          <div class="auth-form-group">
+            <label for="registerPassword">Password</label>
+            <input type="password" id="registerPassword" name="registerPassword" required>
+          </div>
+
+          <button type="submit" class="auth-submit-btn">Daftar Sekarang</button>
+        </form>
+
+        <div class="auth-switch-row">
+          <span>Sudah punya akun ? </span>
+          <a href="../Login/login.html" class="auth-switch-link" id="goToLoginLink">Login</a>
+        </div>
+
+        <p class="auth-status-msg" id="registerStatusMsg" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="../karsa_app.js"></script>
+  <script src="daftar.js"></script>
+</body>
+</html>

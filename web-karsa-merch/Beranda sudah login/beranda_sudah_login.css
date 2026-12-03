@@ -1,0 +1,938 @@
+:root {
+  --karsa-green: #0f4c53;
+  --karsa-green-dark: #0a363b;
+  --karsa-green-soft: #e8efe9;
+  --karsa-cream: #faf6f0;
+  --karsa-cream-muted: #f2ebe1;
+  --karsa-terracotta: #e65f2b;
+  --karsa-terracotta-hover: #cc4d1d;
+  --karsa-text-dark: #1e293b;
+  --karsa-text-muted: #5c6b6d;
+  --karsa-border: #e5ddd2;
+  --karsa-white: #ffffff;
+  --karsa-shadow-card: 0 6px 20px rgba(15, 76, 83, 0.08);
+  --karsa-shadow-hover: 0 14px 32px rgba(15, 76, 83, 0.16);
+  --karsa-radius-sm: 8px;
+  --karsa-radius-md: 12px;
+  --karsa-radius-lg: 16px;
+  --karsa-transition: all 0.3s ease;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--karsa-cream);
+  color: var(--karsa-text-dark);
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4,
+.beranda-section-title,
+.beranda-banner-title {
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.beranda-container {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Navbar Elegan */
+.beranda-header {
+  background-color: rgba(250, 246, 240, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--karsa-border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.beranda-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 74px;
+}
+
+/* Logo Navbar */
+.beranda-brand-logo {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  transition: var(--karsa-transition);
+}
+
+.beranda-brand-logo:hover,
+.beranda-brand-logo:focus-visible {
+  transform: scale(1.03);
+}
+
+.beranda-nav-logo-img {
+  height: 50px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.beranda-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.beranda-nav-links a {
+  text-decoration: none;
+  color: var(--karsa-text-dark);
+  font-size: 0.92rem;
+  font-weight: 600;
+  padding: 6px 2px;
+  transition: var(--karsa-transition);
+}
+
+.beranda-nav-links a:hover,
+.beranda-nav-links a:focus-visible {
+  color: var(--karsa-terracotta);
+}
+
+/* Search Box */
+.beranda-search-box {
+  flex: 1;
+  max-width: 440px;
+  display: flex;
+  align-items: center;
+  background-color: var(--karsa-white);
+  border: 1px solid var(--karsa-border);
+  border-radius: 999px;
+  padding: 8px 16px;
+  gap: 10px;
+  transition: var(--karsa-transition);
+}
+
+.beranda-search-box:focus-within {
+  border-color: var(--karsa-green);
+  box-shadow: 0 0 0 3px rgba(15, 76, 83, 0.12);
+}
+
+.beranda-search-box input {
+  border: none;
+  outline: none;
+  width: 100%;
+  font-size: 0.86rem;
+  color: var(--karsa-text-dark);
+  background: transparent;
+}
+
+/* Aksi Navbar */
+.beranda-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.beranda-cart-link {
+  position: relative;
+  text-decoration: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  color: var(--karsa-green);
+  background-color: var(--karsa-cream-muted);
+  border: 1px solid var(--karsa-border);
+  transition: var(--karsa-transition);
+}
+
+.beranda-cart-link:hover {
+  background-color: var(--karsa-green-soft);
+  color: var(--karsa-terracotta);
+  transform: scale(1.06);
+}
+
+.beranda-cart-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  background-color: var(--karsa-terracotta);
+  color: var(--karsa-white);
+  font-size: 0.68rem;
+  font-weight: 700;
+  min-width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+}
+
+.beranda-login-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  background-color: var(--karsa-terracotta);
+  color: var(--karsa-white);
+  border-radius: var(--karsa-radius-sm);
+  padding: 9px 26px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: var(--karsa-transition);
+}
+
+.beranda-login-btn:hover {
+  background-color: var(--karsa-terracotta-hover);
+  transform: translateY(-2px);
+}
+
+.beranda-profile-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--karsa-green);
+  color: var(--karsa-white);
+  font-size: 1.05rem;
+  transition: var(--karsa-transition);
+}
+
+.beranda-profile-link:hover {
+  background-color: var(--karsa-terracotta);
+  transform: scale(1.06);
+}
+
+/* Hero Banner */
+.beranda-hero-section {
+  background: linear-gradient(180deg, var(--karsa-cream-muted) 0%, var(--karsa-cream) 100%);
+  padding: 28px 0 32px;
+}
+
+.beranda-hero-single {
+  width: 100%;
+  border-radius: var(--karsa-radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--karsa-border);
+  box-shadow: var(--karsa-shadow-card);
+  background-color: var(--karsa-cream-muted);
+}
+
+.beranda-hero-single img {
+  width: 100%;
+  max-height: 460px;
+  object-fit: cover;
+  display: block;
+}
+
+/* Kartu Keunggulan */
+.beranda-features-section {
+  padding: 16px 0 24px;
+}
+
+.beranda-features-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.beranda-feature-card {
+  background-color: var(--karsa-white);
+  border: 1px solid var(--karsa-border);
+  border-radius: var(--karsa-radius-md);
+  padding: 20px 16px;
+  text-align: center;
+  box-shadow: var(--karsa-shadow-card);
+  transition: var(--karsa-transition);
+}
+
+.beranda-feature-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--karsa-green);
+}
+
+.beranda-feature-card h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--karsa-green);
+  margin-bottom: 6px;
+}
+
+.beranda-feature-card p {
+  font-size: 0.8rem;
+  color: var(--karsa-text-muted);
+}
+
+/* KARTU PRODUK TERLARIS (2 Kolom Proporsional) */
+.beranda-bestseller-section {
+  padding: 28px 0 40px;
+}
+
+.beranda-section-title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--karsa-green);
+  margin-bottom: 24px;
+}
+
+.beranda-bestseller-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.beranda-product-card {
+  min-width: 0;
+  background-color: var(--karsa-white);
+  border: 1px solid var(--karsa-border);
+  border-radius: var(--karsa-radius-lg);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: var(--karsa-shadow-card);
+  transition: var(--karsa-transition);
+}
+
+.beranda-product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--karsa-shadow-hover);
+  border-color: rgba(15, 76, 83, 0.25);
+}
+
+.beranda-product-link {
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  color: inherit;
+}
+
+.beranda-product-img {
+  width: 100%;
+  height: 220px;
+  background-color: var(--karsa-cream-muted);
+  border-radius: var(--karsa-radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--karsa-green);
+  overflow: hidden;
+}
+
+.beranda-product-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.beranda-product-card:hover .beranda-product-img img {
+  transform: scale(1.05);
+}
+
+.beranda-product-info h3 {
+  color: var(--karsa-green);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.beranda-product-info .beranda-price {
+  color: var(--karsa-text-dark);
+  font-size: 0.94rem;
+  font-weight: 700;
+  margin-top: 4px;
+}
+
+.beranda-actions-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.beranda-cart-add {
+  text-decoration: none;
+  background-color: var(--karsa-green);
+  color: var(--karsa-white);
+  border-radius: var(--karsa-radius-sm);
+  width: 44px;
+  height: 38px;
+  font-size: 1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--karsa-transition);
+}
+
+.beranda-cart-add:hover,
+.beranda-cart-add:focus-visible {
+  background-color: var(--karsa-terracotta);
+  transform: translateY(-2px);
+}
+
+.beranda-order-now {
+  flex: 1;
+  text-decoration: none;
+  background-color: var(--karsa-green);
+  color: var(--karsa-white);
+  border-radius: var(--karsa-radius-sm);
+  height: 38px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--karsa-transition);
+}
+
+.beranda-order-now:hover,
+.beranda-order-now:focus-visible {
+  background-color: var(--karsa-terracotta);
+  transform: translateY(-2px);
+}
+
+/* Alur Order Banner */
+.beranda-flow-banner {
+  background: linear-gradient(120deg, #0f4c53 0%, #165e66 60%, #24727a 100%);
+  padding: 40px 0 44px;
+  color: var(--karsa-white);
+}
+
+.beranda-banner-title {
+  text-align: center;
+  font-size: 1.45rem;
+  font-weight: 700;
+  margin-bottom: 28px;
+}
+
+.beranda-steps-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 880px;
+  margin: 0 auto;
+  gap: 10px;
+}
+
+.beranda-step-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  min-width: 104px;
+  text-align: center;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.beranda-step-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: var(--karsa-cream);
+  color: var(--karsa-green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+}
+
+.beranda-step-line {
+  flex: 1;
+  height: 2px;
+  background-color: rgba(250, 246, 240, 0.35);
+  margin-bottom: 26px;
+}
+
+/* KATALOG 4 PRODUK MINI (4 Kolom Sejajar, Rapi & Tidak Kebesaran) */
+.beranda-more-section {
+  padding: 32px 0 56px;
+}
+
+.beranda-more-header {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 16px;
+}
+
+.beranda-view-all {
+  color: var(--karsa-green);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background-color: var(--karsa-green-soft);
+  transition: var(--karsa-transition);
+}
+
+.beranda-view-all:hover {
+  background-color: var(--karsa-terracotta);
+  color: var(--karsa-white);
+}
+
+.beranda-mini-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  align-items: stretch;
+}
+
+.beranda-mini-card {
+  min-width: 0;
+  background-color: var(--karsa-white);
+  border: 1px solid var(--karsa-border);
+  border-radius: var(--karsa-radius-md);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  box-shadow: var(--karsa-shadow-card);
+  transition: var(--karsa-transition);
+}
+
+.beranda-mini-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--karsa-shadow-hover);
+  border-color: rgba(15, 76, 83, 0.25);
+}
+
+.beranda-mini-link {
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: inherit;
+}
+
+.beranda-mini-img {
+  width: 100%;
+  height: 170px;
+  background-color: var(--karsa-cream-muted);
+  border-radius: var(--karsa-radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--karsa-green);
+  overflow: hidden;
+}
+
+.beranda-mini-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.beranda-mini-card:hover .beranda-mini-img img {
+  transform: scale(1.05);
+}
+
+.beranda-mini-info h3 {
+  color: var(--karsa-green);
+  font-size: 0.98rem;
+  font-weight: 700;
+}
+
+.beranda-mini-info .beranda-price {
+  color: var(--karsa-text-dark);
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-top: 2px;
+}
+
+.beranda-mini-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.beranda-cart-add.sm {
+  width: 36px;
+  height: 34px;
+  font-size: 0.86rem;
+}
+
+.beranda-order-now.sm {
+  height: 34px;
+  font-size: 0.8rem;
+}
+
+/* Footer dengan Kotak Logo Krem Kontras */
+.beranda-footer {
+  background-color: var(--karsa-green);
+  color: var(--karsa-cream);
+  padding: 48px 0 44px;
+  border-top: 4px solid var(--karsa-terracotta);
+}
+
+.beranda-footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1.1fr 1.2fr;
+  gap: 28px;
+}
+
+.beranda-footer-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  background-color: var(--karsa-cream);
+  padding: 10px 18px;
+  border-radius: var(--karsa-radius-md);
+  margin-bottom: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+  transition: var(--karsa-transition);
+}
+
+.beranda-footer-logo:hover {
+  background-color: var(--karsa-white);
+  transform: translateY(-2px);
+}
+
+.beranda-footer-logo-img {
+  height: 82px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.beranda-footer-brand p {
+  font-size: 0.8rem;
+  color: rgba(250, 246, 240, 0.85);
+}
+
+.beranda-footer-col h4 {
+  font-size: 0.94rem;
+  color: var(--karsa-white);
+  margin-bottom: 12px;
+}
+
+.beranda-footer-col .beranda-sub-heading {
+  margin-top: 16px;
+}
+
+.beranda-footer-col ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.beranda-footer-col a {
+  color: rgba(250, 246, 240, 0.82);
+  text-decoration: none;
+  font-size: 0.8rem;
+  transition: var(--karsa-transition);
+}
+
+.beranda-footer-col a:hover {
+  color: var(--karsa-terracotta);
+  padding-left: 4px;
+}
+
+.beranda-footer-note {
+  font-size: 0.8rem;
+  color: rgba(250, 246, 240, 0.85);
+  margin-bottom: 6px;
+}
+
+.beranda-payment-label {
+  margin-top: 20px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--karsa-white);
+}
+
+/* Responsif */
+@media (max-width: 992px) {
+  .beranda-features-grid,
+  .beranda-mini-grid,
+  .beranda-footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .beranda-header-inner {
+    flex-wrap: wrap;
+    padding: 12px 0;
+  }
+
+  .beranda-nav-logo-img {
+    height: 44px;
+  }
+
+  .beranda-footer-logo-img {
+    height: 72px;
+  }
+
+  .beranda-search-box {
+    order: 4;
+    flex-basis: 100%;
+    max-width: 100%;
+  }
+
+  .beranda-bestseller-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .beranda-steps-row {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+  }
+
+  .beranda-step-line {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .beranda-features-grid,
+  .beranda-mini-grid,
+  .beranda-footer-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* === Clean Minimalist Navbar & Search Bar (The Karsa Palette) === */
+.beranda-header,
+.katalog-header,
+.keranjang-header,
+.pesanan-header,
+.profil-header,
+.produk-header {
+  background-color: rgba(250, 246, 240, 0.94);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid #eae2d7;
+}
+
+.beranda-header-inner,
+.katalog-header-inner,
+.keranjang-header-inner,
+.pesanan-header-inner,
+.profil-header-inner,
+.produk-header-inner {
+  min-height: 70px;
+}
+
+.beranda-nav-links a,
+.katalog-nav-links a,
+.keranjang-nav-links a,
+.pesanan-nav-links a,
+.profil-nav-links a,
+.produk-nav-links a {
+  color: #0f4c53;
+  font-weight: 500;
+  font-size: 0.92rem;
+  letter-spacing: 0.1px;
+}
+
+.beranda-nav-links a:hover,
+.katalog-nav-links a:hover,
+.katalog-nav-links a.is-current,
+.keranjang-nav-links a:hover,
+.pesanan-nav-links a:hover,
+.profil-nav-links a:hover,
+.produk-nav-links a:hover {
+  color: #e07a5f;
+}
+
+/* Search Bar Minimalis & Clean */
+.beranda-search-box,
+.katalog-search-box,
+.keranjang-search-box,
+.pesanan-search-box,
+.profil-search-box,
+.produk-search-box {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 999px;
+  padding: 8px 16px;
+  gap: 10px;
+  box-shadow: none;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.beranda-search-box:focus-within,
+.katalog-search-box:focus-within,
+.keranjang-search-box:focus-within,
+.pesanan-search-box:focus-within,
+.profil-search-box:focus-within,
+.produk-search-box:focus-within {
+  border-color: #cbd5e1;
+  box-shadow: 0 0 0 3px rgba(15, 76, 83, 0.06);
+}
+
+.karsa-search-icon-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #94a3b8;
+  background: transparent;
+  flex-shrink: 0;
+}
+
+.karsa-nav-svg-search {
+  display: block;
+  width: 16px;
+  height: 16px;
+  color: #94a3b8;
+}
+
+.beranda-search-box input,
+.katalog-search-box input,
+.keranjang-search-box input,
+.pesanan-search-box input,
+.profil-search-box input,
+.produk-search-box input {
+  font-weight: 400;
+  color: #334155;
+  font-size: 0.88rem;
+}
+
+.beranda-search-box input::placeholder,
+.katalog-search-box input::placeholder,
+.keranjang-search-box input::placeholder,
+.pesanan-search-box input::placeholder,
+.profil-search-box input::placeholder,
+.produk-search-box input::placeholder {
+  color: #94a3b8;
+  font-weight: 400;
+}
+
+/* Ikon Keranjang & Profil Minimalis Outline */
+.beranda-cart-link,
+.katalog-cart-link,
+.keranjang-cart-link,
+.pesanan-cart-link,
+.profil-cart-link,
+.produk-cart-link {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background-color: transparent;
+  border: 1px solid transparent;
+  color: #0f4c53;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.beranda-cart-link:hover,
+.katalog-cart-link:hover,
+.keranjang-cart-link:hover,
+.pesanan-cart-link:hover,
+.profil-cart-link:hover,
+.produk-cart-link:hover {
+  background-color: rgba(15, 76, 83, 0.07);
+  color: #e07a5f;
+  transform: scale(1.05);
+}
+
+.beranda-cart-badge,
+.katalog-cart-badge,
+.keranjang-cart-badge,
+.pesanan-cart-badge,
+.profil-cart-badge,
+.produk-cart-badge {
+  position: absolute;
+  top: -1px;
+  right: -2px;
+  background-color: #d96b43;
+  color: #ffffff;
+  font-size: 0.65rem;
+  font-weight: 700;
+  min-width: 17px;
+  height: 17px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+  line-height: 1;
+}
+
+.beranda-profile-link,
+.katalog-profile-link,
+.keranjang-profile-link,
+.pesanan-profile-link,
+.profil-avatar-btn,
+.produk-profile-link {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: transparent;
+  border: 1.5px solid #0f4c53;
+  color: #0f4c53;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.beranda-profile-link:hover,
+.katalog-profile-link:hover,
+.keranjang-profile-link:hover,
+.pesanan-profile-link:hover,
+.profil-avatar-btn:hover,
+.produk-profile-link:hover {
+  background-color: #e8efe9;
+  border-color: #e07a5f;
+  color: #e07a5f;
+  transform: scale(1.05);
+}
+
+.karsa-nav-svg-cart,
+.karsa-nav-svg-profile {
+  display: block;
+}
+
+/* === Sinkronisasi Foto Profil Bulat di Ikon Akun Navbar === */
+.beranda-profile-link.has-avatar-photo,
+.katalog-profile-link.has-avatar-photo,
+.keranjang-profile-link.has-avatar-photo,
+.pesanan-profile-link.has-avatar-photo,
+.profil-avatar-btn.has-avatar-photo,
+.produk-profile-link.has-avatar-photo {
+  padding: 0;
+  overflow: hidden;
+  border: 1.5px solid #0f4c53;
+  background-color: #faf6f0;
+}
+
+.karsa-nav-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+}

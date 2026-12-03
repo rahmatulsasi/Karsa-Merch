@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pesanan - Karsa Merch Malang</title>
+  <link rel="stylesheet" href="pesanan.css">
+</head>
+<body>
+
+  <header class="pesanan-header" id="pesananHeader">
+    <div class="pesanan-container pesanan-header-inner">
+      <a href="../Beranda sudah login/beranda_sudah_login.html" class="pesanan-brand-logo" aria-label="Karsa Merch">
+        <img src="../asset/logo.png" alt="Logo Karsa Merch" class="pesanan-nav-logo-img">
+      </a>
+
+      <nav class="pesanan-nav-links" aria-label="Navigasi Pesanan">
+        <a href="../produk/produk.html">Produk</a>
+        <a href="#pesananFooter">Hubungi Kami</a>
+      </nav>
+
+      <div class="pesanan-search-box">
+        <span class="karsa-search-icon-wrap" aria-hidden="true"><svg class="karsa-nav-svg-search" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.65" y2="16.65"></line></svg></span>
+        <input type="search" id="pesananSearchInput" placeholder="Cari produk atau kategori..." aria-label="Cari produk atau kategori">
+      </div>
+
+      <div class="pesanan-header-actions">
+        <a href="../keranjang/keranjang.html" class="pesanan-cart-link" aria-label="Keranjang Belanja">
+          <svg class="karsa-nav-svg-cart" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"></circle><circle cx="18" cy="20" r="1.4"></circle><path d="M2.5 3.5h3l2.2 11.2a1.6 1.6 0 0 0 1.6 1.3h8.4a1.6 1.6 0 0 0 1.55-1.2L21 7.5H6.2"></path></svg>
+          <span class="pesanan-cart-badge karsa-cart-badge-sync">0</span>
+        </a>
+        <a href="../informasi pribadi/informasi_pribadi.html" class="pesanan-profile-link" aria-label="Profil Saya"><svg class="karsa-nav-svg-profile" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.4"></circle><path d="M5.5 19.2a6.8 6.8 0 0 1 13 0"></path></svg></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="pesanan-main">
+    <div class="pesanan-container">
+      <h1 class="pesanan-page-title">Pesanan</h1>
+
+      <div class="pesanan-layout">
+        <div class="pesanan-left-col">
+          <section class="pesanan-box" aria-label="Informasi Pesanan">
+            <h2 class="pesanan-box-title">Informasi Pesanan</h2>
+            <hr class="pesanan-hr">
+
+            <form id="informasiPesananForm" class="pesanan-form">
+              <div class="pesanan-input-card">
+                <label for="orderNamaLengkap">Nama Lengkap *</label>
+                <input type="text" id="orderNamaLengkap" placeholder="Masukkan nama penerima" required>
+              </div>
+
+              <div class="pesanan-input-card">
+                <label for="orderAlamat">Alamat *</label>
+                <input type="text" id="orderAlamat" placeholder="Masukkan alamat pengiriman" required>
+              </div>
+
+              <div class="pesanan-input-card">
+                <label for="orderDetailAlamat">Detail Alamat (opsional)</label>
+                <input type="text" id="orderDetailAlamat" placeholder="Blok, nomor rumah, atau patokan">
+              </div>
+
+              <div class="pesanan-row-3">
+                <div class="pesanan-input-card">
+                  <label for="orderKota">Kota</label>
+                  <input type="text" id="orderKota" placeholder="Kota">
+                </div>
+                <div class="pesanan-input-card">
+                  <label for="orderProvinsi">Provinsi</label>
+                  <input type="text" id="orderProvinsi" placeholder="Provinsi">
+                </div>
+                <div class="pesanan-input-card">
+                  <label for="orderKodePos">Kode Pos</label>
+                  <input type="text" id="orderKodePos" placeholder="Kode Pos">
+                </div>
+              </div>
+
+              <div class="pesanan-input-card">
+                <label for="orderNoTelepon">No. Telepon *</label>
+                <input type="tel" id="orderNoTelepon" placeholder="08xxxxxxxxxx" required>
+              </div>
+
+              <label class="pesanan-checkbox-row">
+                <input type="checkbox" id="gunakanAlamatPengiriman" checked>
+                <span>Gunakan sebagai Alamat Pengiriman</span>
+              </label>
+            </form>
+          </section>
+
+          <section class="pesanan-box pesanan-payment-box" aria-label="Metode Pembayaran">
+            <h2 class="pesanan-payment-heading">Metode Pembayaran</h2>
+            <p class="pesanan-payment-sub">Semua transaksi aman dan terenkripsi. Klik salah satu metode di bawah ini:</p>
+
+            <div class="pesanan-method-tiles" id="metodePembayaranTiles" role="radiogroup" aria-label="Pilihan Metode Pembayaran">
+              <button type="button" class="payment-mini-tile" data-open-method="Virtual Account" aria-pressed="false">
+                <span class="tile-check" aria-hidden="true">&#10003;</span>
+                <span class="tile-icon" aria-hidden="true">
+                  <svg class="payment-svg-icon" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="5" width="20" height="14" rx="2.5"></rect>
+                    <line x1="2" y1="10" x2="22" y2="10"></line>
+                    <line x1="6" y1="15" x2="10" y2="15"></line>
+                  </svg>
+                </span>
+                <span class="tile-label">Virtual Account</span>
+              </button>
+
+              <button type="button" class="payment-mini-tile" data-open-method="QRIS" aria-pressed="false">
+                <span class="tile-check" aria-hidden="true">&#10003;</span>
+                <span class="tile-icon" aria-hidden="true">
+                  <svg class="payment-svg-icon" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                    <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                    <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                    <path d="M14 14h3v3h-3z"></path>
+                    <path d="M20 14v3"></path>
+                    <path d="M14 20h7"></path>
+                  </svg>
+                </span>
+                <span class="tile-label">QRIS</span>
+              </button>
+
+              <button type="button" class="payment-mini-tile" data-open-method="Transfer Bank" aria-pressed="false">
+                <span class="tile-check" aria-hidden="true">&#10003;</span>
+                <span class="tile-icon" aria-hidden="true">
+                  <svg class="payment-svg-icon" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="12 3 3 8 21 8"></polygon>
+                    <line x1="5" y1="11" x2="5" y2="17"></line>
+                    <line x1="9.5" y1="11" x2="9.5" y2="17"></line>
+                    <line x1="14.5" y1="11" x2="14.5" y2="17"></line>
+                    <line x1="19" y1="11" x2="19" y2="17"></line>
+                    <line x1="3" y1="20" x2="21" y2="20"></line>
+                  </svg>
+                </span>
+                <span class="tile-label">Transfer Bank</span>
+              </button>
+
+              <button type="button" class="payment-mini-tile" data-open-method="Bayar di Tempat" aria-pressed="false">
+                <span class="tile-check" aria-hidden="true">&#10003;</span>
+                <span class="tile-icon" aria-hidden="true">
+                  <svg class="payment-svg-icon" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="6" width="20" height="12" rx="2"></rect>
+                    <circle cx="12" cy="12" r="2.8"></circle>
+                    <path d="M6 12h.01"></path>
+                    <path d="M18 12h.01"></path>
+                  </svg>
+                </span>
+                <span class="tile-label">Bayar di Tempat</span>
+              </button>
+            </div>
+
+            <p class="pesanan-selected-method" id="metodeTerpilihLabel">Metode dipilih: Belum dipilih (silakan klik salah satu metode di atas)</p>
+            <div class="pesanan-inline-instruksi" id="metodeInlineInstruksi"></div>
+            <p class="pesanan-form-error" id="pesananFormError" role="alert"></p>
+
+            <button type="button" class="pesanan-konfirmasi-btn" id="konfirmasiPesananBtn">Konfirmasi Pesanan</button>
+          </section>
+        </div>
+
+        <div class="pesanan-right-col">
+          <section class="pesanan-box pesanan-shipping-card" aria-label="Jenis Pengiriman">
+            <h2 class="pesanan-box-title">Jenis Pengiriman</h2>
+
+            <div class="shipping-tabs" role="tablist" aria-label="Pilih Jenis Pengiriman">
+              <button type="button" class="shipping-tab-btn is-active" id="tabDikirimKurir" data-shipping-type="kurir" role="tab" aria-selected="true">
+                <svg class="shipping-tab-svg" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="1" y="4" width="15" height="12" rx="1.5"></rect>
+                  <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+                  <circle cx="5.5" cy="18.5" r="2"></circle>
+                  <circle cx="18.5" cy="18.5" r="2"></circle>
+                </svg>
+                <span>Dikirim Kurir</span>
+              </button>
+
+              <button type="button" class="shipping-tab-btn" id="tabAmbilToko" data-shipping-type="toko" role="tab" aria-selected="false">
+                <svg class="shipping-tab-svg" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 9l1.5-5h15L21 9"></path>
+                  <path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"></path>
+                  <path d="M5 12v8h14v-8"></path>
+                  <path d="M10 20v-5h4v5"></path>
+                </svg>
+                <span>Ambil di Toko</span>
+              </button>
+            </div>
+
+            <div class="shipping-options-list" id="shippingCourierList" role="radiogroup" aria-label="Pilihan Ekspedisi">
+              <button type="button" class="shipping-option-card is-selected" data-courier="AnterAja &bull; Reguler" data-cost="21600" role="radio" aria-checked="true">
+                <div class="shipping-option-left">
+                  <span class="shipping-radio-circle" aria-hidden="true"></span>
+                  <span class="shipping-courier-badge" aria-hidden="true">AN</span>
+                  <div class="shipping-option-info">
+                    <strong class="shipping-option-name">AnterAja &bull; Reguler</strong>
+                    <span class="shipping-option-desc">Regular shipment</span>
+                    <span class="shipping-eta-pill">
+                      <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9"></circle>
+                        <polyline points="12 7 12 12 15 14"></polyline>
+                      </svg>
+                      <span>2 - 4 hari</span>
+                    </span>
+                  </div>
+                </div>
+                <strong class="shipping-option-price">Rp 21.600</strong>
+              </button>
+
+              <button type="button" class="shipping-option-card" data-courier="SiCepat &bull; Reguler" data-cost="21000" role="radio" aria-checked="false">
+                <div class="shipping-option-left">
+                  <span class="shipping-radio-circle" aria-hidden="true"></span>
+                  <span class="shipping-courier-badge" aria-hidden="true">SI</span>
+                  <div class="shipping-option-info">
+                    <strong class="shipping-option-name">SiCepat &bull; Reguler</strong>
+                    <span class="shipping-option-desc">Layanan reguler</span>
+                    <span class="shipping-eta-pill">
+                      <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9"></circle>
+                        <polyline points="12 7 12 12 15 14"></polyline>
+                      </svg>
+                      <span>2 - 3 hari</span>
+                    </span>
+                  </div>
+                </div>
+                <strong class="shipping-option-price">Rp 21.000</strong>
+              </button>
+
+              <button type="button" class="shipping-option-card" data-courier="J&amp;T Express &bull; Reguler" data-cost="22000" role="radio" aria-checked="false">
+                <div class="shipping-option-left">
+                  <span class="shipping-radio-circle" aria-hidden="true"></span>
+                  <span class="shipping-courier-badge" aria-hidden="true">JT</span>
+                  <div class="shipping-option-info">
+                    <strong class="shipping-option-name">J&amp;T Express &bull; Reguler</strong>
+                    <span class="shipping-option-desc">Layanan reguler</span>
+                    <span class="shipping-eta-pill">
+                      <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9"></circle>
+                        <polyline points="12 7 12 12 15 14"></polyline>
+                      </svg>
+                      <span>2 - 3 hari</span>
+                    </span>
+                  </div>
+                </div>
+                <strong class="shipping-option-price">Rp 22.000</strong>
+              </button>
+            </div>
+
+            <div class="shipping-pickup-info" id="shippingPickupInfo" hidden>
+              <div class="shipping-pickup-head">
+                <strong>Ambil Langsung di Toko</strong>
+                <span class="shipping-free-badge">Gratis (Rp 0)</span>
+              </div>
+              <p class="shipping-pickup-address">
+                <strong>Karsa Merch Malang</strong><br>
+                Jl. Suropati Purwantoro, Blimbing, Kota Malang
+              </p>
+              <p class="shipping-pickup-hours">Jam Operasional: Senin - Minggu, 08.00 - 20.00 WIB</p>
+            </div>
+          </section>
+
+          <aside class="pesanan-summary-card" aria-label="Ringkasan Pesanan">
+            <div class="ringkasan-top-row">
+              <h2>Ringkasan Pesanan</h2>
+              <a href="../keranjang/keranjang.html" class="ubah-keranjang-link">Ubah Keranjang</a>
+            </div>
+
+            <div id="ringkasanItemsContainer"></div>
+
+            <hr class="ringkasan-hr">
+
+            <div class="ringkasan-total-row">
+              <span>Subtotal</span>
+              <span id="ringkasanSubtotal">Rp 0</span>
+            </div>
+
+            <div class="ringkasan-total-row">
+              <span>Ongkos Kirim <small class="ringkasan-ship-note" id="ringkasanShipNote">(AnterAja &bull; Reguler)</small></span>
+              <span id="ringkasanOngkir">Rp 21.600</span>
+            </div>
+
+            <div class="ringkasan-total-row is-bold">
+              <span>Total</span>
+              <span id="ringkasanTotal">Rp 0</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Pop-Up Pilih Metode Pembayaran -->
+  <div class="payment-modal-overlay" id="pilihMetodeOverlay" role="dialog" aria-modal="true" aria-labelledby="pilihMetodeTitle" aria-hidden="true">
+    <div class="payment-modal-card" id="pilihMetodeCard">
+      <button type="button" class="modal-arrow-back" id="tutupMetodeBackBtn" aria-label="Kembali ke Pesanan">&larr;</button>
+
+      <div class="metode-header-strip">
+        <h2 id="pilihMetodeTitle">Pilih Metode Pembayaran</h2>
+      </div>
+
+      <div class="metode-cards-grid">
+        <button type="button" class="metode-grad-card is-qris" id="cardMetodeQris" data-method="QRIS">
+          <span class="metode-active-badge" aria-hidden="true">&#10003; Aktif</span>
+          <svg class="metode-svg-icon" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+            <path d="M14 14h3v3h-3z"></path>
+            <path d="M20 14v3"></path>
+            <path d="M14 20h7"></path>
+          </svg>
+          <strong class="metode-card-title">QRIS</strong>
+          <span class="metode-card-desc">Scan pakai e-wallet apapun</span>
+          <span class="metode-card-sub">Instan</span>
+        </button>
+
+        <button type="button" class="metode-grad-card is-va" id="cardMetodeVa" data-method="Virtual Account">
+          <span class="metode-active-badge" aria-hidden="true">&#10003; Aktif</span>
+          <svg class="metode-svg-icon" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="5" width="20" height="14" rx="2.5"></rect>
+            <line x1="2" y1="10" x2="22" y2="10"></line>
+            <line x1="6" y1="15" x2="10" y2="15"></line>
+          </svg>
+          <strong class="metode-card-title">VIRTUAL ACCOUNT</strong>
+          <span class="metode-card-desc">BCA, BRI, Mandiri, BNI</span>
+          <span class="metode-card-sub">Verifikasi Otomatis</span>
+        </button>
+
+        <button type="button" class="metode-grad-card is-bank" id="cardMetodeBank" data-method="Transfer Bank">
+          <span class="metode-active-badge" aria-hidden="true">&#10003; Aktif</span>
+          <svg class="metode-svg-icon" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="12 3 3 8 21 8"></polygon>
+            <line x1="5" y1="11" x2="5" y2="17"></line>
+            <line x1="9.5" y1="11" x2="9.5" y2="17"></line>
+            <line x1="14.5" y1="11" x2="14.5" y2="17"></line>
+            <line x1="19" y1="11" x2="19" y2="17"></line>
+            <line x1="3" y1="20" x2="21" y2="20"></line>
+          </svg>
+          <strong class="metode-card-title">TRANSFER BANK</strong>
+          <span class="metode-card-desc">Rekening Toko</span>
+          <span class="metode-card-sub">Verifikasi Manual</span>
+        </button>
+
+        <button type="button" class="metode-grad-card is-cod" id="cardMetodeCod" data-method="Bayar di Tempat">
+          <span class="metode-active-badge" aria-hidden="true">&#10003; Aktif</span>
+          <svg class="metode-svg-icon" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="6" width="20" height="12" rx="2"></rect>
+            <circle cx="12" cy="12" r="2.8"></circle>
+            <path d="M6 12h.01"></path>
+            <path d="M18 12h.01"></path>
+          </svg>
+          <strong class="metode-card-title">BAYAR DI TEMPAT</strong>
+          <span class="metode-card-desc">Tunai via Kurir / Toko</span>
+          <span class="metode-card-sub">COD / Tunai</span>
+        </button>
+      </div>
+
+      <div class="metode-instruksi-box" id="metodeInstruksiBox">
+        <p id="instruksiTeks">Pilih salah satu metode pembayaran di atas untuk melihat detail instruksi.</p>
+      </div>
+
+      <div class="metode-action-footer">
+        <button type="button" class="bayar-sekarang-modal-btn" id="bayarSekarangModalBtn">Bayar Sekarang</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pop-Up Pembayaran Berhasil -->
+  <div class="payment-modal-overlay" id="suksesBayarOverlay" role="dialog" aria-modal="true" aria-labelledby="suksesBayarTitle" aria-hidden="true">
+    <div class="payment-modal-card sukses-card">
+      <button type="button" class="modal-arrow-back" id="tutupSuksesBackBtn" aria-label="Tutup">&larr;</button>
+
+      <div class="sukses-badge-wrap" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="64" height="64">
+          <polygon points="32,2 38,8 47,6 50,15 58,18 56,27 62,32 56,37 58,46 50,49 47,58 38,56 32,62 26,56 17,58 14,49 6,46 8,37 2,32 8,27 6,18 14,15 17,6 26,8"></polygon>
+          <polyline fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" points="21,33 29,41 44,24"></polyline>
+        </svg>
+      </div>
+
+      <h2 class="sukses-title" id="suksesBayarTitle">Pembayaran Berhasil</h2>
+      <p class="sukses-desc">
+        Terima kasih telah melakukan pembayaran. Pembayaran Anda telah berhasil dikonfirmasi dan pesanan sedang diproses oleh penjual.
+      </p>
+
+      <div class="sukses-summary-pill">
+        <div class="sukses-pill-row">
+          <span class="sukses-pill-label">Metode Pembayaran</span>
+          <strong class="sukses-pill-value" id="suksesMetodePembayaran">-</strong>
+        </div>
+
+        <div class="sukses-pill-row">
+          <span class="sukses-pill-label">Total Pembayaran</span>
+          <strong class="sukses-pill-value" id="suksesTotalPembayaran">Rp 0</strong>
+        </div>
+
+        <div class="sukses-pill-row">
+          <span class="sukses-pill-label">Waktu Pembayaran</span>
+          <strong class="sukses-pill-value" id="suksesWaktuPembayaran"></strong>
+        </div>
+      </div>
+
+      <div class="sukses-btn-row">
+        <a href="../pesanan_saya/pesanan_saya.html" class="sukses-btn-pesanan">Lihat Pesanan Saya</a>
+        <a href="../Beranda sudah login/beranda_sudah_login.html" class="sukses-btn-beranda">Kembali ke Beranda</a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="pesanan-footer" id="pesananFooter">
+    <div class="pesanan-container pesanan-footer-grid">
+      <div class="pesanan-footer-brand">
+        <a href="../Beranda sudah login/beranda_sudah_login.html" class="pesanan-footer-logo" aria-label="Karsa Merch">
+          <img src="../asset/logo.png" alt="Logo Karsa Merch" class="pesanan-footer-logo-img">
+        </a>
+        <p>Karsa Merch adalah layanan digital printing online terpercaya yang melayani berbagai kebutuhan cetak Anda dengan kualitas terbaik dan harga terjangkau.</p>
+      </div>
+
+      <div class="pesanan-footer-col">
+        <h4>Kategori Produk</h4>
+        <ul>
+          <li><a href="../produk/produk.html?kategori=pakaian">Pakaian</a></li>
+          <li><a href="../produk/produk.html?kategori=tas-aksesoris">Tas &amp; Aksesoris</a></li>
+          <li><a href="../produk/produk.html?kategori=peralatan-minum-makanan">Peralatan Minum &amp; Makanan</a></li>
+          <li><a href="../produk/produk.html?kategori=atk">ATK</a></li>
+        </ul>
+      </div>
+
+      <div class="pesanan-footer-col">
+        <h4>Layanan Pelanggan</h4>
+        <ul>
+          <li><a href="../Beranda sudah login/beranda_sudah_login.html">Cara Order</a></li>
+          <li><a href="../Beranda sudah login/beranda_sudah_login.html">Panduan Desain</a></li>
+          <li><a href="../Beranda sudah login/beranda_sudah_login.html">Syarat &amp; Ketentuan</a></li>
+          <li><a href="../Beranda sudah login/beranda_sudah_login.html">Kebijakan Privasi</a></li>
+          <li><a href="../Beranda sudah login/beranda_sudah_login.html">FAQ</a></li>
+          <li><a href="../pesanan_saya/pesanan_saya.html">Lacak Pesanan</a></li>
+          <li><a href="#pesananFooter">Hubungi Kami</a></li>
+        </ul>
+      </div>
+
+      <div class="pesanan-footer-col">
+        <h4>Tentang Kami</h4>
+        <ul>
+          <li><a href="../Beranda sudah login/beranda_sudah_login.html">Tentang Perusahaan</a></li>
+          <li><a href="#pesananFooter">Cabang Lokasi</a></li>
+          <li><a href="../Beranda sudah login/beranda_sudah_login.html">Blog</a></li>
+          <li><a href="../Beranda sudah login/beranda_sudah_login.html">Karir</a></li>
+        </ul>
+        <h4 class="pesanan-sub-heading">Jam Layanan</h4>
+        <p class="pesanan-footer-note">Senin - Jumat:<br>08.00 - 20.00</p>
+        <p class="pesanan-footer-note">Sabtu - Minggu:<br>09.00 - 20.00</p>
+        <p class="pesanan-footer-note">Libur Nasional<br>Tetap Buka</p>
+      </div>
+
+      <div class="pesanan-footer-col">
+        <h4>Hubungi Kami</h4>
+        <p class="pesanan-footer-note">- Karsa Merch Malang<br>Jl. Suropati Purwantoro, Blimbing</p>
+        <p class="pesanan-footer-note">- 081234567890</p>
+        <p class="pesanan-footer-note">- halo@karsamerch.id</p>
+      </div>
+    </div>
+
+    <div class="pesanan-container pesanan-footer-bottom">
+      <span>Jasa Pengiriman</span>
+      <span>Metode Pembayaran</span>
+    </div>
+  </footer>
+
+  <script src="../karsa_app.js"></script>
+  <script src="pesanan.js"></script>
+</body>
+</html>

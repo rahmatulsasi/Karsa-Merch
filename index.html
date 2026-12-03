@@ -1,0 +1,17 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Karsa Merch Malang</title>
+</head>
+<body>
+  <script>
+    if (localStorage.getItem("isLoggedIn") === "true" || localStorage.getItem("karsa_sudah_login") === "ya") {
+      window.location.replace("web-karsa-merch/Beranda sudah login/beranda_sudah_login.html");
+    } else {
+      window.location.replace("web-karsa-merch/Beranda/beranda.html");
+    }
+  </script>
+</body>
+</html>

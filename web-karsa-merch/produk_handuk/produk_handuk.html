@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Handuk - Karsa Merch Malang</title>
+  <link rel="stylesheet" href="produk_handuk.css">
+</head>
+<body data-harga-satuan="25000" data-nama-produk="Handuk">
+
+  <header class="produk-header" id="produkHeader">
+    <div class="produk-container produk-header-inner">
+      <a href="../Beranda/beranda.html" class="produk-brand-logo" id="produkLogoLink" aria-label="Karsa Merch">
+        <img src="../asset/logo.png" alt="Logo Karsa Merch" class="produk-nav-logo-img">
+      </a>
+
+      <nav class="produk-nav-links" aria-label="Navigasi Produk">
+        <a href="../produk/produk.html">Produk</a>
+        <a href="#produkFooter">Hubungi Kami</a>
+      </nav>
+
+      <div class="produk-search-box">
+        <span class="karsa-search-icon-wrap" aria-hidden="true"><svg class="karsa-nav-svg-search" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.65" y2="16.65"></line></svg></span>
+        <input type="search" id="produkSearchInput" placeholder="Cari produk atau kategori..." aria-label="Cari produk">
+      </div>
+
+      <div class="produk-header-actions">
+        <a href="../keranjang/keranjang.html" class="produk-cart-link" id="produkCartLink" aria-label="Keranjang Belanja">
+          <svg class="karsa-nav-svg-cart" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"></circle><circle cx="18" cy="20" r="1.4"></circle><path d="M2.5 3.5h3l2.2 11.2a1.6 1.6 0 0 0 1.6 1.3h8.4a1.6 1.6 0 0 0 1.55-1.2L21 7.5H6.2"></path></svg>
+          <span class="produk-cart-badge" id="produkCartCount">0</span>
+        </a>
+        <a href="../Login/login.html" class="produk-login-btn" id="produkGuestAuthBtn">Login</a>
+        <a href="../informasi pribadi/informasi_pribadi.html" class="produk-profile-link" id="produkMemberAuthLink" aria-label="Profil Saya"><svg class="karsa-nav-svg-profile" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.4"></circle><path d="M5.5 19.2a6.8 6.8 0 0 1 13 0"></path></svg></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="produk-main">
+    <div class="produk-container">
+      <div class="produk-top-grid">
+        <div class="produk-photo-card">
+          <img src="../asset/handuk.jpg" alt="Handuk">
+        </div>
+
+        <div class="produk-desc-card">
+          <h1 class="produk-title">Handuk</h1>
+          <p class="produk-price-tag">Rp 25.000</p>
+
+          <div class="produk-text-block">
+            <h2>Spesifikasi</h2>
+            <p>Bahan lembut dengan daya serap baik, tepi terjahit rapi, mendukung bordir atau cetak custom sesuai pesanan.</p>
+          </div>
+
+          <div class="produk-text-block">
+            <h2>Deskripsi</h2>
+            <p>Handuk olahraga dan harian Karsa Merch berwarna hijau tua yang nyaman dipakai serta cocok untuk gift set maupun merchandise komunitas.</p>
+          </div>
+
+          <div class="produk-note-box">
+            <h3>Catatan Penting tentang Warna</h3>
+            <p>Warna hasil cetak mungkin sedikit berbeda dengan tampilan di layar Anda karena perbedaan sistem warna layar (RGB) dan tinta cetak (CMYK). Tim kami memastikan hasil cetak tetap optimal.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="produk-bottom-grid">
+        <section class="produk-order-card" aria-label="Form Order">
+          <h2>Form Order</h2>
+          <div class="produk-mode-row">
+            <button type="button" class="produk-mode-btn is-active" data-mode="Print Outdoor">Print Outdoor</button>
+            <button type="button" class="produk-mode-btn" data-mode="Print Indoor">Print Indoor</button>
+            <button type="button" class="produk-mode-btn" data-mode="Print UV">Print UV</button>
+          </div>
+
+          <form id="produkOrderForm" class="produk-form">
+            <div class="produk-row-2">
+              <div class="produk-field">
+                <label for="bahanInput">Bahan *</label>
+                <input type="text" id="bahanInput" value="Katun / Microfiber">
+              </div>
+              <div class="produk-field">
+                <label for="waktuProduksiInput">Waktu Produksi *</label>
+                <input type="text" id="waktuProduksiInput" value="2 - 3 Hari Kerja">
+              </div>
+            </div>
+
+            <div class="produk-row-2">
+              <div class="produk-field">
+                <label for="panjangInput">Panjang (cm) *</label>
+                <input type="number" id="panjangInput" value="70" min="1">
+              </div>
+              <div class="produk-field">
+                <label for="lebarInput">Lebar (cm) *</label>
+                <input type="number" id="lebarInput" value="35" min="1">
+              </div>
+            </div>
+
+            <div class="produk-row-2">
+              <div class="produk-field">
+                <label for="jumlahInput">Jumlah *</label>
+                <input type="number" id="jumlahInput" value="1" min="1">
+              </div>
+              <div class="produk-field">
+                <label for="hargaSatuanInput">Harga Satuan</label>
+                <input type="text" id="hargaSatuanInput" value="Rp 25.000" readonly>
+              </div>
+            </div>
+
+            <div class="produk-field">
+              <label for="tambahanInput">Tambahan</label>
+              <input type="text" id="tambahanInput" placeholder="Opsional">
+            </div>
+
+            <div class="produk-field">
+              <label for="finishingInput">Finishing *</label>
+              <input type="text" id="finishingInput" value="Jahit Tepi / Bordir">
+            </div>
+
+            <div class="produk-field">
+              <label for="catatanOrderInput">Catatan</label>
+              <input type="text" id="catatanOrderInput" placeholder="Catatan tambahan pesanan">
+            </div>
+          </form>
+        </section>
+
+        <section class="produk-upload-card" aria-label="Upload Desain">
+          <h2>Upload Desain</h2>
+          <p class="produk-upload-sub">Upload File</p>
+
+          <div class="produk-upload-boxes">
+            <div class="produk-drop-box">
+              <p>Drag &amp; Drop file desain Anda di sini atau klik untuk memilih file</p>
+              <label for="fileDesainInput" class="produk-choose-file-btn">Pilih File</label>
+              <input type="file" id="fileDesainInput">
+              <span class="produk-file-name" id="namaFileTerpilih">Belum ada file dipilih</span>
+            </div>
+
+            <div class="produk-tips-box">
+              <h3>Tips Upload Desain</h3>
+              <ul>
+                <li>Pastikan desain sudah siap cetak</li>
+                <li>Resolusi minimal 300 DPI</li>
+                <li>Gunakan mode warna CMYK</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="produk-field">
+            <label for="catatanDesainInput">Catatan</label>
+            <input type="text" id="catatanDesainInput" placeholder="Catatan untuk desainer / cetak">
+          </div>
+
+          <p class="produk-format-note">
+            Format yang diterima: PDF, AI, CDR, PSD, JPG, PNG, ZIP, RAR (maks. 50MB).
+          </p>
+
+          <div class="produk-total-line">
+            <span>Total Pesanan</span>
+            <strong id="totalPesananNilai">Rp 25.000</strong>
+          </div>
+
+          <div class="produk-cta-row">
+            <a href="../keranjang/keranjang.html" class="produk-btn-keranjang" id="btnKeKeranjang">Keranjang</a>
+            <a href="../pesanan/pesanan.html" class="produk-btn-bayar" id="btnBayarSekarang">Bayar Sekarang</a>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="produk-footer" id="produkFooter">
+    <div class="produk-container produk-footer-grid">
+      <div class="produk-footer-brand">
+        <a href="../Beranda/beranda.html" class="produk-footer-logo" id="produkFooterLogoLink" aria-label="Karsa Merch">
+          <img src="../asset/logo.png" alt="Logo Karsa Merch" class="produk-footer-logo-img">
+        </a>
+        <p>Karsa Merch adalah layanan digital printing online terpercaya yang melayani berbagai kebutuhan cetak Anda dengan kualitas terbaik dan harga terjangkau.</p>
+      </div>
+      <div class="produk-footer-col">
+        <h4>Kategori Produk</h4>
+        <ul>
+          <li><a href="../produk/produk.html?kategori=pakaian">Pakaian</a></li>
+          <li><a href="../produk/produk.html?kategori=tas-aksesoris">Tas &amp; Aksesoris</a></li>
+          <li><a href="../produk/produk.html?kategori=peralatan-minum-makanan">Peralatan Minum &amp; Makanan</a></li>
+          <li><a href="../produk/produk.html?kategori=atk">ATK</a></li>
+        </ul>
+      </div>
+      <div class="produk-footer-col">
+        <h4>Layanan Pelanggan</h4>
+        <ul>
+          <li><a href="../Beranda/beranda.html">Cara Order</a></li>
+          <li><a href="../Beranda/beranda.html">Panduan Desain</a></li>
+          <li><a href="../pesanan_saya/pesanan_saya.html">Lacak Pesanan</a></li>
+          <li><a href="#produkFooter">Hubungi Kami</a></li>
+        </ul>
+      </div>
+      <div class="produk-footer-col">
+        <h4>Jam Layanan</h4>
+        <p class="produk-footer-note">Senin - Jumat: 08.00 - 20.00</p>
+        <p class="produk-footer-note">Sabtu - Minggu: 09.00 - 20.00</p>
+        <p class="produk-footer-note">Libur Nasional: Tetap Buka</p>
+      </div>
+      <div class="produk-footer-col">
+        <h4>Hubungi Kami</h4>
+        <p class="produk-footer-note">- Karsa Merch Malang<br>Jl. Suropati Purwantoro, Blimbing</p>
+        <p class="produk-footer-note">- 081234567890</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../karsa_app.js"></script>
+  <script src="produk_handuk.js"></script>
+</body>
+</html>

@@ -1,0 +1,1700 @@
+:root {
+  --karsa-green: #0f4c53;
+  --karsa-green-dark: #0a363b;
+  --karsa-green-soft: #e8efe9;
+  --karsa-cream: #faf6f0;
+  --karsa-cream-muted: #f2ebe1;
+  --karsa-terracotta: #e65f2b;
+  --karsa-terracotta-hover: #cc4d1d;
+  --karsa-gold: #d4a359;
+  --karsa-text-dark: #1e293b;
+  --karsa-text-muted: #5c6b6d;
+  --karsa-border: #e5ddd2;
+  --karsa-white: #ffffff;
+  --karsa-shadow-sm: 0 4px 16px rgba(15, 76, 83, 0.06);
+  --karsa-radius-sm: 8px;
+  --karsa-radius-md: 12px;
+  --karsa-radius-lg: 16px;
+  --karsa-transition: all 0.3s ease;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--karsa-cream);
+  color: var(--karsa-text-dark);
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4,
+.pesanan-page-title,
+.pesanan-box-title,
+.sukses-title {
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.pesanan-container {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Navbar */
+.pesanan-header {
+  background-color: rgba(250, 246, 240, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--karsa-border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.pesanan-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 74px;
+}
+
+.pesanan-brand-logo {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  transition: var(--karsa-transition);
+}
+
+.pesanan-brand-logo:hover {
+  transform: scale(1.03);
+}
+
+.pesanan-nav-logo-img {
+  height: 50px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.pesanan-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.pesanan-nav-links a {
+  text-decoration: none;
+  color: var(--karsa-text-dark);
+  font-size: 0.92rem;
+  font-weight: 600;
+  transition: var(--karsa-transition);
+}
+
+.pesanan-nav-links a:hover {
+  color: var(--karsa-terracotta);
+}
+
+.pesanan-search-box {
+  flex: 1;
+  max-width: 440px;
+  display: flex;
+  align-items: center;
+  background-color: var(--karsa-white);
+  border: 1px solid var(--karsa-border);
+  border-radius: 999px;
+  padding: 8px 16px;
+  gap: 10px;
+}
+
+.pesanan-search-box input {
+  width: 100%;
+  border: none;
+  outline: none;
+  font-size: 0.86rem;
+  background: transparent;
+}
+
+.pesanan-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pesanan-cart-link {
+  position: relative;
+  text-decoration: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--karsa-cream-muted);
+  border: 1px solid var(--karsa-border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  color: var(--karsa-green);
+  transition: var(--karsa-transition);
+}
+
+.pesanan-cart-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  background-color: var(--karsa-terracotta);
+  color: var(--karsa-white);
+  font-size: 0.68rem;
+  font-weight: 700;
+  min-width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+}
+
+.pesanan-cart-link:hover {
+  background-color: var(--karsa-green-soft);
+  color: var(--karsa-terracotta);
+  transform: scale(1.06);
+}
+
+.pesanan-profile-link {
+  text-decoration: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--karsa-green);
+  color: var(--karsa-white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+  transition: var(--karsa-transition);
+}
+
+.pesanan-profile-link:hover {
+  background-color: var(--karsa-terracotta);
+  transform: scale(1.06);
+}
+
+/* Main Checkout */
+.pesanan-main {
+  padding: 32px 0 56px;
+}
+
+.pesanan-page-title {
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: var(--karsa-green);
+  margin-bottom: 24px;
+}
+
+.pesanan-layout {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.pesanan-left-col {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.pesanan-box,
+.pesanan-summary-card {
+  background-color: var(--karsa-white);
+  border: 1px solid var(--karsa-border);
+  border-radius: var(--karsa-radius-lg);
+  padding: 24px 28px;
+  box-shadow: var(--karsa-shadow-sm);
+}
+
+.pesanan-box-title,
+.pesanan-payment-heading,
+.ringkasan-top-row h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--karsa-green);
+}
+
+.pesanan-hr,
+.ringkasan-hr {
+  border: none;
+  border-top: 1px solid var(--karsa-border);
+  margin: 14px 0 18px;
+}
+
+.pesanan-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pesanan-input-card {
+  background-color: var(--karsa-cream);
+  border: 1px solid var(--karsa-border);
+  border-radius: var(--karsa-radius-sm);
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: var(--karsa-transition);
+}
+
+.pesanan-input-card:focus-within {
+  background-color: var(--karsa-white);
+  border-color: var(--karsa-green);
+  box-shadow: 0 0 0 3px rgba(15, 76, 83, 0.12);
+}
+
+.pesanan-input-card label {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--karsa-green);
+}
+
+.pesanan-input-card input {
+  border: none;
+  outline: none;
+  width: 100%;
+  font-size: 0.88rem;
+  color: var(--karsa-text-dark);
+  background: transparent;
+}
+
+.pesanan-row-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.pesanan-checkbox-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  font-size: 0.86rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.pesanan-checkbox-row input[type="checkbox"] {
+  accent-color: var(--karsa-green);
+  width: 16px;
+  height: 16px;
+}
+
+.pesanan-payment-sub {
+  font-size: 0.82rem;
+  color: var(--karsa-text-muted);
+  margin-bottom: 16px;
+}
+
+.pesanan-method-tiles {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.payment-mini-tile {
+  position: relative;
+  min-width: 118px;
+  height: 88px;
+  padding: 8px 12px;
+  background-color: var(--karsa-cream);
+  border: 2px solid var(--karsa-border);
+  border-radius: var(--karsa-radius-md);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: var(--karsa-transition);
+}
+
+.payment-mini-tile:hover {
+  background-color: var(--karsa-green-soft);
+  border-color: var(--karsa-green);
+  transform: translateY(-3px);
+}
+
+.payment-mini-tile.is-selected {
+  background-color: var(--karsa-green-soft);
+  border-color: var(--karsa-green);
+  box-shadow: 0 6px 16px rgba(15, 76, 83, 0.16);
+  transform: translateY(-2px);
+}
+
+.tile-check {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  font-size: 0.65rem;
+  background-color: var(--karsa-terracotta);
+  color: var(--karsa-white);
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: scale(0.5);
+  transition: var(--karsa-transition);
+}
+
+.payment-mini-tile.is-selected .tile-check {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.pesanan-inline-instruksi {
+  margin-top: 12px;
+  padding: 12px 14px;
+  background-color: var(--karsa-cream);
+  border: 1px solid var(--karsa-border);
+  border-left: 4px solid var(--karsa-green);
+  border-radius: var(--karsa-radius-sm);
+  font-size: 0.82rem;
+  color: var(--karsa-text-dark);
+  display: none;
+}
+
+.pesanan-inline-instruksi.is-visible {
+  display: block;
+}
+
+.pesanan-form-error {
+  margin-top: 10px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--karsa-terracotta);
+  display: none;
+}
+
+.pesanan-form-error.is-visible {
+  display: block;
+}
+
+.tile-icon {
+  font-size: 1.3rem;
+  color: var(--karsa-green);
+}
+
+.tile-label {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--karsa-text-dark);
+}
+
+.pesanan-selected-method {
+  margin-top: 14px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--karsa-green);
+}
+
+.pesanan-konfirmasi-btn {
+  margin-top: 16px;
+  background-color: var(--karsa-terracotta);
+  color: var(--karsa-white);
+  border: none;
+  border-radius: var(--karsa-radius-sm);
+  padding: 12px 28px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(230, 95, 43, 0.24);
+  transition: var(--karsa-transition);
+}
+
+.pesanan-konfirmasi-btn:hover {
+  background-color: var(--karsa-terracotta-hover);
+  transform: translateY(-2px);
+}
+
+/* Ringkasan Pesanan */
+.ringkasan-top-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.ubah-keranjang-link {
+  text-decoration: none;
+  color: var(--karsa-terracotta);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.ubah-keranjang-link:hover {
+  text-decoration: underline;
+}
+
+.ringkasan-item-card {
+  background-color: var(--karsa-cream);
+  border: 1px solid var(--karsa-border);
+  border-radius: var(--karsa-radius-md);
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+
+.ringkasan-thumb {
+  width: 68px;
+  height: 58px;
+  flex-shrink: 0;
+  background-color: var(--karsa-cream-muted);
+  border: 1px solid var(--karsa-border);
+  border-radius: var(--karsa-radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.76rem;
+  color: var(--karsa-green);
+  overflow: hidden;
+}
+
+.ringkasan-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ringkasan-item-detail {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.82rem;
+}
+
+.ringkasan-total-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.88rem;
+  margin-bottom: 8px;
+}
+
+.ringkasan-total-row.is-bold {
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--karsa-green);
+}
+
+/* Pop-Up Pilih Metode Pembayaran & Transaksi Berhasil */
+.payment-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(15, 28, 30, 0.62);
+  backdrop-filter: blur(5px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 999;
+}
+
+.payment-modal-overlay.is-open {
+  display: flex;
+}
+
+.payment-modal-card {
+  position: relative;
+  width: 100%;
+  max-width: 800px;
+  background-color: var(--karsa-cream);
+  border: 1px solid var(--karsa-border);
+  border-radius: var(--karsa-radius-lg);
+  padding: 40px 32px 32px;
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.28);
+}
+
+.modal-arrow-back {
+  position: absolute;
+  top: 16px;
+  left: 20px;
+  background-color: var(--karsa-white);
+  border: 1px solid var(--karsa-border);
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  font-size: 1.2rem;
+  color: var(--karsa-green);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--karsa-transition);
+}
+
+.modal-arrow-back:hover {
+  background-color: var(--karsa-green);
+  color: var(--karsa-white);
+}
+
+.metode-header-strip {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.metode-header-strip h2 {
+  font-size: 1.45rem;
+  color: var(--karsa-green);
+}
+
+.metode-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.metode-grad-card {
+  position: relative;
+  border: 3px solid transparent;
+  border-radius: var(--karsa-radius-lg);
+  min-height: 224px;
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: var(--karsa-shadow-sm);
+  transition: var(--karsa-transition);
+}
+
+.metode-grad-card.is-qris {
+  background: linear-gradient(145deg, #0f4c53 0%, #1c6b73 60%, #2a858d 100%);
+  color: var(--karsa-white);
+}
+
+.metode-grad-card.is-va {
+  background: linear-gradient(145deg, #e65f2b 0%, #ee8454 60%, #f5b492 100%);
+  color: var(--karsa-white);
+}
+
+.metode-grad-card.is-bank {
+  background: linear-gradient(145deg, #16423c 0%, #2b635a 60%, #4d8a80 100%);
+  color: var(--karsa-white);
+}
+
+.metode-grad-card:hover {
+  transform: translateY(-4px);
+}
+
+.metode-grad-card.is-active-orange {
+  border-color: var(--karsa-terracotta);
+  box-shadow: 0 0 0 4px rgba(230, 95, 43, 0.28);
+  transform: translateY(-4px);
+}
+
+.metode-grad-card.is-active-teal {
+  border-color: var(--karsa-green-dark);
+  box-shadow: 0 0 0 4px rgba(15, 76, 83, 0.28);
+  transform: translateY(-4px);
+}
+
+.metode-active-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background-color: var(--karsa-white);
+  color: var(--karsa-green);
+  opacity: 0;
+  transition: var(--karsa-transition);
+}
+
+.metode-grad-card.is-active-orange .metode-active-badge,
+.metode-grad-card.is-active-teal .metode-active-badge {
+  opacity: 1;
+}
+
+.metode-card-title {
+  font-size: 0.96rem;
+  font-weight: 700;
+}
+
+.metode-card-desc {
+  font-size: 0.8rem;
+  opacity: 0.92;
+}
+
+.metode-card-sub {
+  font-size: 0.74rem;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.metode-instruksi-box {
+  margin-top: 20px;
+  background-color: var(--karsa-white);
+  border: 1px solid var(--karsa-border);
+  border-radius: var(--karsa-radius-md);
+  padding: 16px 20px;
+  font-size: 0.86rem;
+}
+
+.metode-action-footer {
+  margin-top: 20px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.bayar-sekarang-modal-btn {
+  background-color: var(--karsa-terracotta);
+  color: var(--karsa-white);
+  border: none;
+  border-radius: var(--karsa-radius-sm);
+  padding: 12px 32px;
+  font-size: 0.94rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(230, 95, 43, 0.28);
+  transition: var(--karsa-transition);
+}
+
+.bayar-sekarang-modal-btn:hover {
+  background-color: var(--karsa-terracotta-hover);
+  transform: translateY(-2px);
+}
+
+.sukses-card {
+  max-width: 600px;
+  text-align: center;
+  padding: 44px 32px 36px;
+}
+
+.sukses-badge-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.sukses-badge-wrap svg polygon {
+  fill: var(--karsa-green);
+  stroke: var(--karsa-gold);
+  stroke-width: 2;
+}
+
+.sukses-title {
+  font-size: 1.75rem;
+  color: var(--karsa-green);
+  margin-bottom: 10px;
+}
+
+.sukses-desc {
+  max-width: 440px;
+  margin: 0 auto 24px;
+  font-size: 0.88rem;
+  color: var(--karsa-text-muted);
+}
+
+.sukses-summary-pill {
+  max-width: 400px;
+  margin: 0 auto;
+  background-color: var(--karsa-white);
+  border: 1px solid var(--karsa-border);
+  border-radius: var(--karsa-radius-lg);
+  padding: 20px 24px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: var(--karsa-shadow-sm);
+}
+
+.sukses-pill-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.sukses-pill-label {
+  font-size: 0.86rem;
+  color: var(--karsa-text-muted);
+}
+
+.sukses-pill-value {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--karsa-green);
+}
+
+.sukses-btn-row {
+  margin-top: 28px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.sukses-btn-pesanan {
+  text-decoration: none;
+  background-color: transparent;
+  color: var(--karsa-green);
+  border: 1.5px solid var(--karsa-green);
+  border-radius: var(--karsa-radius-sm);
+  padding: 10px 22px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  transition: var(--karsa-transition);
+}
+
+.sukses-btn-pesanan:hover {
+  background-color: var(--karsa-green-soft);
+  transform: translateY(-2px);
+}
+
+.sukses-btn-beranda {
+  text-decoration: none;
+  background-color: var(--karsa-green);
+  color: var(--karsa-white);
+  border: 1.5px solid var(--karsa-green);
+  border-radius: var(--karsa-radius-sm);
+  padding: 10px 22px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  transition: var(--karsa-transition);
+}
+
+.sukses-btn-beranda:hover {
+  background-color: var(--karsa-terracotta);
+  border-color: var(--karsa-terracotta);
+  transform: translateY(-2px);
+}
+
+/* Footer */
+.pesanan-footer {
+  background-color: var(--karsa-green);
+  color: var(--karsa-cream);
+  padding: 48px 0 32px;
+  border-top: 4px solid var(--karsa-terracotta);
+}
+
+.pesanan-footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1.1fr 1.2fr;
+  gap: 28px;
+}
+
+.pesanan-footer-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  background-color: var(--karsa-cream);
+  padding: 10px 18px;
+  border-radius: var(--karsa-radius-md);
+  margin-bottom: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+  transition: var(--karsa-transition);
+}
+
+.pesanan-footer-logo:hover {
+  background-color: var(--karsa-white);
+  transform: translateY(-2px);
+}
+
+.pesanan-footer-logo-img {
+  height: 82px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.pesanan-footer-brand p {
+  font-size: 0.8rem;
+  color: rgba(250, 246, 240, 0.85);
+}
+
+.pesanan-footer-col h4 {
+  font-size: 0.94rem;
+  color: var(--karsa-white);
+  margin-bottom: 12px;
+}
+
+.pesanan-sub-heading {
+  margin-top: 16px;
+}
+
+.pesanan-footer-col ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pesanan-footer-col a {
+  text-decoration: none;
+  color: rgba(250, 246, 240, 0.82);
+  font-size: 0.8rem;
+  transition: var(--karsa-transition);
+}
+
+.pesanan-footer-col a:hover {
+  color: var(--karsa-terracotta);
+  padding-left: 4px;
+}
+
+.pesanan-footer-note {
+  font-size: 0.8rem;
+  color: rgba(250, 246, 240, 0.85);
+  margin-bottom: 6px;
+}
+
+.pesanan-footer-bottom {
+  margin-top: 32px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(250, 246, 240, 0.16);
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+@media (max-width: 992px) {
+  .pesanan-layout,
+  .metode-cards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pesanan-footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .pesanan-header-inner {
+    flex-wrap: wrap;
+    padding: 12px 0;
+  }
+
+  .pesanan-nav-logo-img {
+    height: 44px;
+  }
+
+  .pesanan-footer-logo-img {
+    height: 72px;
+  }
+
+  .pesanan-search-box {
+    order: 4;
+    flex-basis: 100%;
+    max-width: 100%;
+  }
+
+  .pesanan-row-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .pesanan-footer-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* === Clean Minimalist Navbar & Search Bar (The Karsa Palette) === */
+.beranda-header,
+.katalog-header,
+.keranjang-header,
+.pesanan-header,
+.profil-header,
+.produk-header {
+  background-color: rgba(250, 246, 240, 0.94);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid #eae2d7;
+}
+
+.beranda-header-inner,
+.katalog-header-inner,
+.keranjang-header-inner,
+.pesanan-header-inner,
+.profil-header-inner,
+.produk-header-inner {
+  min-height: 70px;
+}
+
+.beranda-nav-links a,
+.katalog-nav-links a,
+.keranjang-nav-links a,
+.pesanan-nav-links a,
+.profil-nav-links a,
+.produk-nav-links a {
+  color: #0f4c53;
+  font-weight: 500;
+  font-size: 0.92rem;
+  letter-spacing: 0.1px;
+}
+
+.beranda-nav-links a:hover,
+.katalog-nav-links a:hover,
+.katalog-nav-links a.is-current,
+.keranjang-nav-links a:hover,
+.pesanan-nav-links a:hover,
+.profil-nav-links a:hover,
+.produk-nav-links a:hover {
+  color: #e07a5f;
+}
+
+/* Search Bar Minimalis & Clean */
+.beranda-search-box,
+.katalog-search-box,
+.keranjang-search-box,
+.pesanan-search-box,
+.profil-search-box,
+.produk-search-box {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 999px;
+  padding: 8px 16px;
+  gap: 10px;
+  box-shadow: none;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.beranda-search-box:focus-within,
+.katalog-search-box:focus-within,
+.keranjang-search-box:focus-within,
+.pesanan-search-box:focus-within,
+.profil-search-box:focus-within,
+.produk-search-box:focus-within {
+  border-color: #cbd5e1;
+  box-shadow: 0 0 0 3px rgba(15, 76, 83, 0.06);
+}
+
+.karsa-search-icon-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #94a3b8;
+  background: transparent;
+  flex-shrink: 0;
+}
+
+.karsa-nav-svg-search {
+  display: block;
+  width: 16px;
+  height: 16px;
+  color: #94a3b8;
+}
+
+.beranda-search-box input,
+.katalog-search-box input,
+.keranjang-search-box input,
+.pesanan-search-box input,
+.profil-search-box input,
+.produk-search-box input {
+  font-weight: 400;
+  color: #334155;
+  font-size: 0.88rem;
+}
+
+.beranda-search-box input::placeholder,
+.katalog-search-box input::placeholder,
+.keranjang-search-box input::placeholder,
+.pesanan-search-box input::placeholder,
+.profil-search-box input::placeholder,
+.produk-search-box input::placeholder {
+  color: #94a3b8;
+  font-weight: 400;
+}
+
+/* Ikon Keranjang & Profil Minimalis Outline */
+.beranda-cart-link,
+.katalog-cart-link,
+.keranjang-cart-link,
+.pesanan-cart-link,
+.profil-cart-link,
+.produk-cart-link {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background-color: transparent;
+  border: 1px solid transparent;
+  color: #0f4c53;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.beranda-cart-link:hover,
+.katalog-cart-link:hover,
+.keranjang-cart-link:hover,
+.pesanan-cart-link:hover,
+.profil-cart-link:hover,
+.produk-cart-link:hover {
+  background-color: rgba(15, 76, 83, 0.07);
+  color: #e07a5f;
+  transform: scale(1.05);
+}
+
+.beranda-cart-badge,
+.katalog-cart-badge,
+.keranjang-cart-badge,
+.pesanan-cart-badge,
+.profil-cart-badge,
+.produk-cart-badge {
+  position: absolute;
+  top: -1px;
+  right: -2px;
+  background-color: #d96b43;
+  color: #ffffff;
+  font-size: 0.65rem;
+  font-weight: 700;
+  min-width: 17px;
+  height: 17px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+  line-height: 1;
+}
+
+.beranda-profile-link,
+.katalog-profile-link,
+.keranjang-profile-link,
+.pesanan-profile-link,
+.profil-avatar-btn,
+.produk-profile-link {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: transparent;
+  border: 1.5px solid #0f4c53;
+  color: #0f4c53;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.beranda-profile-link:hover,
+.katalog-profile-link:hover,
+.keranjang-profile-link:hover,
+.pesanan-profile-link:hover,
+.profil-avatar-btn:hover,
+.produk-profile-link:hover {
+  background-color: #e8efe9;
+  border-color: #e07a5f;
+  color: #e07a5f;
+  transform: scale(1.05);
+}
+
+.karsa-nav-svg-cart,
+.karsa-nav-svg-profile {
+  display: block;
+}
+
+/* === Sinkronisasi Foto Profil Bulat di Ikon Akun Navbar === */
+.beranda-profile-link.has-avatar-photo,
+.katalog-profile-link.has-avatar-photo,
+.keranjang-profile-link.has-avatar-photo,
+.pesanan-profile-link.has-avatar-photo,
+.profil-avatar-btn.has-avatar-photo,
+.produk-profile-link.has-avatar-photo {
+  padding: 0;
+  overflow: hidden;
+  border: 1.5px solid #0f4c53;
+  background-color: #faf6f0;
+}
+
+.karsa-nav-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+}
+
+/* === Kolom Kanan: Kartu Jenis Pengiriman / Ekspedisi (The Karsa Palette) === */
+.pesanan-right-col {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.pesanan-shipping-card .pesanan-box-title {
+  margin-bottom: 16px;
+}
+
+.shipping-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: var(--karsa-cream-muted);
+  border: 1px solid var(--karsa-border);
+  border-radius: 10px;
+  padding: 4px;
+  margin-bottom: 16px;
+}
+
+.shipping-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background-color: transparent;
+  color: var(--karsa-text-muted);
+  border: none;
+  border-radius: 7px;
+  padding: 8px 14px;
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--karsa-transition);
+}
+
+.shipping-tab-btn:hover {
+  color: var(--karsa-green);
+}
+
+.shipping-tab-btn.is-active {
+  background-color: var(--karsa-white);
+  color: var(--karsa-green);
+  box-shadow: 0 2px 8px rgba(15, 76, 83, 0.1);
+}
+
+.shipping-tab-svg {
+  display: block;
+  flex-shrink: 0;
+}
+
+.shipping-options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.shipping-option-card {
+  width: 100%;
+  background-color: var(--karsa-white);
+  border: 1.5px solid var(--karsa-border);
+  border-radius: var(--karsa-radius-md);
+  padding: 14px 16px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: left;
+  cursor: pointer;
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  transition: var(--karsa-transition);
+}
+
+.shipping-option-card:hover {
+  border-color: var(--karsa-green);
+  background-color: var(--karsa-cream);
+}
+
+.shipping-option-card.is-selected {
+  border-color: var(--karsa-green);
+  background-color: var(--karsa-green-soft);
+  box-shadow: 0 0 0 2px rgba(15, 76, 83, 0.08);
+}
+
+.shipping-option-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.shipping-radio-circle {
+  width: 18px;
+  height: 18px;
+  margin-top: 4px;
+  border-radius: 50%;
+  border: 1.5px solid #94a3b8;
+  background-color: var(--karsa-white);
+  flex-shrink: 0;
+  position: relative;
+  transition: var(--karsa-transition);
+}
+
+.shipping-option-card.is-selected .shipping-radio-circle {
+  border-color: var(--karsa-green);
+}
+
+.shipping-option-card.is-selected .shipping-radio-circle::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--karsa-green);
+  transform: translate(-50%, -50%);
+}
+
+.shipping-courier-badge {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background-color: var(--karsa-cream);
+  border: 1px solid var(--karsa-border);
+  color: var(--karsa-green);
+  font-size: 0.78rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.shipping-option-card.is-selected .shipping-courier-badge {
+  background-color: var(--karsa-white);
+  border-color: rgba(15, 76, 83, 0.25);
+}
+
+.shipping-option-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.shipping-option-name {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--karsa-text-dark);
+}
+
+.shipping-option-desc {
+  font-size: 0.78rem;
+  color: var(--karsa-text-muted);
+}
+
+.shipping-eta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  width: fit-content;
+  margin-top: 4px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background-color: var(--karsa-cream);
+  border: 1px solid var(--karsa-border);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--karsa-green);
+}
+
+.shipping-option-card.is-selected .shipping-eta-pill {
+  background-color: var(--karsa-white);
+}
+
+.shipping-option-price {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--karsa-green);
+  white-space: nowrap;
+  padding-top: 2px;
+}
+
+.shipping-pickup-info {
+  background-color: var(--karsa-cream);
+  border: 1px solid var(--karsa-border);
+  border-radius: var(--karsa-radius-md);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.shipping-pickup-info[hidden] {
+  display: none;
+}
+
+.shipping-pickup-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.shipping-pickup-head strong {
+  font-size: 0.92rem;
+  color: var(--karsa-green);
+}
+
+.shipping-free-badge {
+  background-color: var(--karsa-green-soft);
+  color: var(--karsa-green);
+  border: 1px solid rgba(15, 76, 83, 0.25);
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.shipping-pickup-address {
+  font-size: 0.84rem;
+  color: var(--karsa-text-dark);
+  line-height: 1.5;
+}
+
+.shipping-pickup-hours {
+  font-size: 0.78rem;
+  color: var(--karsa-text-muted);
+}
+
+.ringkasan-ship-note {
+  font-size: 0.74rem;
+  color: var(--karsa-text-muted);
+  font-weight: 500;
+}
+
+@media (max-width: 480px) {
+  .shipping-tabs {
+    display: flex;
+    width: 100%;
+  }
+
+  .shipping-tab-btn {
+    flex: 1;
+    justify-content: center;
+    padding: 8px 10px;
+    font-size: 0.8rem;
+  }
+
+  .shipping-option-card {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .shipping-option-price {
+    align-self: flex-end;
+  }
+}
+
+/* === Pembaruan Metode Pembayaran 4 Kolom, SVG Outline, QRIS & Timer === */
+.pesanan-method-tiles {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.payment-mini-tile {
+  width: 100%;
+  min-height: 92px;
+  height: auto;
+  padding: 14px 10px;
+  background-color: var(--karsa-cream);
+  border: 1.5px solid var(--karsa-border);
+  border-radius: var(--karsa-radius-md);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.payment-mini-tile .tile-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--karsa-green);
+}
+
+.payment-svg-icon {
+  display: block;
+  width: 26px;
+  height: 26px;
+  color: var(--karsa-green);
+}
+
+.payment-mini-tile .tile-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--karsa-text-dark);
+  line-height: 1.25;
+}
+
+.payment-mini-tile.is-selected {
+  background-color: var(--karsa-green-soft);
+  border-color: var(--karsa-green);
+  box-shadow: 0 0 0 2px rgba(15, 76, 83, 0.08);
+}
+
+/* Modal 4 Kartu Metode Pembayaran */
+.payment-modal-card {
+  max-width: 900px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.metode-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.metode-grad-card {
+  min-height: 186px;
+  padding: 20px 12px;
+}
+
+.metode-grad-card.is-cod {
+  background: linear-gradient(145deg, #275852 0%, #3b766e 60%, #5c998f 100%);
+  color: var(--karsa-white);
+}
+
+/* Kotak Instruksi Pembayaran Modern & Terstruktur */
+.pesanan-inline-instruksi {
+  background-color: var(--karsa-cream);
+  border: 1px solid var(--karsa-border);
+  border-left: 4px solid var(--karsa-green);
+  border-radius: var(--karsa-radius-md);
+  padding: 18px 20px;
+  margin-top: 14px;
+}
+
+.metode-instruksi-box {
+  background-color: var(--karsa-white);
+  border: 1px solid var(--karsa-border);
+  border-left: 4px solid var(--karsa-green);
+  border-radius: var(--karsa-radius-md);
+  padding: 18px 20px;
+}
+
+.instruksi-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--karsa-border);
+}
+
+.instruksi-title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--karsa-green);
+}
+
+.payment-timer-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: #fff3ed;
+  color: var(--karsa-terracotta);
+  border: 1px solid rgba(230, 95, 43, 0.35);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.payment-timer-badge.is-cod-badge {
+  background-color: var(--karsa-green-soft);
+  color: var(--karsa-green);
+  border-color: rgba(15, 76, 83, 0.25);
+}
+
+.payment-timer-badge.is-expired {
+  background-color: #fef2f2;
+  color: #b91c1c;
+  border-color: rgba(185, 28, 28, 0.35);
+}
+
+.instruksi-nominal-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background-color: var(--karsa-white);
+  border: 1px solid var(--karsa-border);
+  border-radius: var(--karsa-radius-sm);
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  font-size: 0.86rem;
+}
+
+.metode-instruksi-box .instruksi-nominal-bar {
+  background-color: var(--karsa-cream);
+}
+
+.instruksi-nominal-bar strong {
+  color: var(--karsa-terracotta);
+  font-size: 0.98rem;
+}
+
+.instruksi-rekening-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.instruksi-rekening-list li {
+  background-color: var(--karsa-white);
+  border: 1px solid var(--karsa-border);
+  border-radius: var(--karsa-radius-sm);
+  padding: 9px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 0.84rem;
+}
+
+.metode-instruksi-box .instruksi-rekening-list li {
+  background-color: var(--karsa-cream);
+}
+
+.instruksi-rekening-list .rek-bank {
+  font-weight: 700;
+  color: var(--karsa-green);
+}
+
+.instruksi-rekening-list .rek-nomor {
+  font-weight: 700;
+  color: var(--karsa-text-dark);
+  letter-spacing: 0.4px;
+}
+
+.instruksi-owner-note {
+  font-size: 0.8rem;
+  color: var(--karsa-text-muted);
+  margin-bottom: 12px;
+}
+
+/* Bingkai QRIS Bersih & Rata Tengah */
+.qris-preview-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  margin: 12px 0 16px;
+}
+
+.qris-image-frame {
+  background-color: #ffffff;
+  border: 1px solid var(--karsa-border);
+  border-radius: 14px;
+  padding: 12px;
+  box-shadow: 0 6px 18px rgba(15, 76, 83, 0.08);
+  max-width: 240px;
+  width: 100%;
+}
+
+.qris-image-frame img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 8px;
+}
+
+.qris-merchant-info {
+  font-size: 0.8rem;
+  color: var(--karsa-text-muted);
+  line-height: 1.45;
+}
+
+.qris-merchant-info strong {
+  color: var(--karsa-green);
+}
+
+.timer-expired-box {
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: var(--karsa-radius-sm);
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 0.82rem;
+  color: #991b1b;
+}
+
+.timer-reload-btn {
+  background-color: var(--karsa-terracotta);
+  color: var(--karsa-white);
+  border: none;
+  border-radius: 6px;
+  padding: 6px 14px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--karsa-transition);
+}
+
+.timer-reload-btn:hover {
+  background-color: var(--karsa-terracotta-hover);
+}
+
+.instruksi-steps {
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 0.82rem;
+  color: var(--karsa-text-dark);
+}
+
+.instruksi-cod-box {
+  background-color: var(--karsa-white);
+  border: 1px solid var(--karsa-border);
+  border-radius: var(--karsa-radius-sm);
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  font-size: 0.84rem;
+  color: var(--karsa-text-dark);
+  line-height: 1.55;
+}
+
+.metode-instruksi-box .instruksi-cod-box {
+  background-color: var(--karsa-cream);
+}
+
+@media (max-width: 992px) {
+  .metode-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .pesanan-method-tiles {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .metode-cards-grid {
+    grid-template-columns: 1fr;
+  }
+}

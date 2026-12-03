@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beranda - Karsa Merch Malang</title>
+  <link rel="stylesheet" href="beranda.css">
+</head>
+<body>
+
+  <header class="beranda-header" id="berandaTop">
+    <div class="beranda-container beranda-header-inner">
+      <a href="beranda.html" class="beranda-brand-logo" aria-label="Karsa Merch">
+        <img src="../asset/logo.png" alt="Logo Karsa Merch" class="beranda-nav-logo-img">
+      </a>
+
+      <nav class="beranda-nav-links" aria-label="Navigasi Utama">
+        <a href="../produk/produk.html">Produk</a>
+        <a href="#berandaFooter">Hubungi Kami</a>
+      </nav>
+
+      <div class="beranda-search-box">
+        <span class="karsa-search-icon-wrap" aria-hidden="true"><svg class="karsa-nav-svg-search" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.65" y2="16.65"></line></svg></span>
+        <input type="search" id="berandaSearchInput" placeholder="Cari produk atau kategori..." aria-label="Cari produk atau kategori">
+      </div>
+
+      <div class="beranda-header-actions">
+        <a href="../keranjang/keranjang.html" class="beranda-cart-link" id="berandaCartLink" aria-label="Keranjang Belanja">
+          <svg class="karsa-nav-svg-cart" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"></circle><circle cx="18" cy="20" r="1.4"></circle><path d="M2.5 3.5h3l2.2 11.2a1.6 1.6 0 0 0 1.6 1.3h8.4a1.6 1.6 0 0 0 1.55-1.2L21 7.5H6.2"></path></svg>
+          <span class="beranda-cart-badge" id="berandaCartCount">0</span>
+        </a>
+        <a href="../Login/login.html" class="beranda-login-btn" id="berandaLoginBtn">Login</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="beranda-hero-section" aria-label="Foto Desain Utama Karsa Merch">
+      <div class="beranda-container">
+        <div class="beranda-hero-single" id="berandaHeroSingle">
+          <img src="../asset/banner.webp" alt="Desain Utama Karsa Merch">
+        </div>
+      </div>
+    </section>
+
+    <section class="beranda-features-section" aria-label="Keunggulan Layanan">
+      <div class="beranda-container beranda-features-grid">
+        <div class="beranda-feature-card">
+          <h3>Kirim Kemanapun</h3>
+          <p>Cetak dengan mesin berteknologi tinggi</p>
+        </div>
+        <div class="beranda-feature-card">
+          <h3>Berkualitas</h3>
+          <p>Cetak dengan mesin berteknologi tinggi</p>
+        </div>
+        <div class="beranda-feature-card">
+          <h3>Proses Cepat</h3>
+          <p>Pemesanan &amp; kirim cepat, bahkan bisa ditunggu</p>
+        </div>
+        <div class="beranda-feature-card">
+          <h3>Online Support</h3>
+          <p>Bantuan Online Sesuai Jam Layanan</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="beranda-bestseller-section" id="produkTerlaris">
+      <div class="beranda-container">
+        <h2 class="beranda-section-title">Produk Terlaris</h2>
+
+        <div class="beranda-bestseller-grid">
+          <article class="beranda-product-card" data-product="Kipas Tangan Lipat" data-price="20000" data-category="Tas &amp; Aksesoris">
+            <a href="../produk_kipas_lipat/produk_kipas_lipat.html" class="beranda-product-link">
+              <div class="beranda-product-img"><img src="../asset/kipas.jpg" alt="Kipas Tangan Lipat"></div>
+              <div class="beranda-product-info">
+                <h3>Kipas Tangan Lipat</h3>
+                <p class="beranda-price">Rp. 20.000</p>
+              </div>
+            </a>
+            <div class="beranda-actions-bar">
+              <a href="../keranjang/keranjang.html" class="beranda-cart-add" aria-label="Tambah Kipas Tangan Lipat ke keranjang">&#128722;</a>
+              <a href="../produk_kipas_lipat/produk_kipas_lipat.html" class="beranda-order-now">Pesan Sekarang</a>
+            </div>
+          </article>
+
+          <article class="beranda-product-card" data-product="Karsa Pulpen Metal / Bulpoin Metal" data-price="15000" data-category="ATK">
+            <a href="../produk_bulpoin_metal/produk_bulpoin_metal.html" class="beranda-product-link">
+              <div class="beranda-product-img"><img src="../asset/bolpoin.jpg" alt="Karsa Pulpen Metal / Bulpoin Metal"></div>
+              <div class="beranda-product-info">
+                <h3>Bulpoin Metal</h3>
+                <p class="beranda-price">Rp. 15.000</p>
+              </div>
+            </a>
+            <div class="beranda-actions-bar">
+              <a href="../keranjang/keranjang.html" class="beranda-cart-add" aria-label="Tambah Bulpoin Metal ke keranjang">&#128722;</a>
+              <a href="../produk_bulpoin_metal/produk_bulpoin_metal.html" class="beranda-order-now">Pesan Sekarang</a>
+            </div>
+          </article>
+
+          <article class="beranda-product-card" data-product="Kantong Serbaguna" data-price="25000" data-category="Tas &amp; Aksesoris">
+            <a href="../produk_kantong_serbaguna/produk_kantong_serbaguna.html" class="beranda-product-link">
+              <div class="beranda-product-img"><img src="../asset/kantong.jpg" alt="Kantong Serbaguna"></div>
+              <div class="beranda-product-info">
+                <h3>Kantong Serbaguna</h3>
+                <p class="beranda-price">Rp. 25.000</p>
+              </div>
+            </a>
+            <div class="beranda-actions-bar">
+              <a href="../keranjang/keranjang.html" class="beranda-cart-add" aria-label="Tambah Kantong Serbaguna ke keranjang">&#128722;</a>
+              <a href="../produk_kantong_serbaguna/produk_kantong_serbaguna.html" class="beranda-order-now">Pesan Sekarang</a>
+            </div>
+          </article>
+
+          <article class="beranda-product-card" data-product="Handuk" data-price="25000" data-category="Pakaian">
+            <a href="../produk_handuk/produk_handuk.html" class="beranda-product-link">
+              <div class="beranda-product-img"><img src="../asset/handuk.jpg" alt="Handuk"></div>
+              <div class="beranda-product-info">
+                <h3>Handuk</h3>
+                <p class="beranda-price">Rp. 25.000</p>
+              </div>
+            </a>
+            <div class="beranda-actions-bar">
+              <a href="../keranjang/keranjang.html" class="beranda-cart-add" aria-label="Tambah Handuk ke keranjang">&#128722;</a>
+              <a href="../produk_handuk/produk_handuk.html" class="beranda-order-now">Pesan Sekarang</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="beranda-flow-banner" aria-label="Cara Mudah Order Online">
+      <div class="beranda-container">
+        <h2 class="beranda-banner-title">Cara Mudah Order Online</h2>
+
+        <div class="beranda-steps-row">
+          <div class="beranda-step-item">
+            <div class="beranda-step-icon" aria-hidden="true">&#128100;</div>
+            <span>Login/Daftar</span>
+          </div>
+          <div class="beranda-step-line" aria-hidden="true"></div>
+
+          <div class="beranda-step-item">
+            <div class="beranda-step-icon" aria-hidden="true">&#128722;</div>
+            <span>Pilih Produk</span>
+          </div>
+          <div class="beranda-step-line" aria-hidden="true"></div>
+
+          <div class="beranda-step-item">
+            <div class="beranda-step-icon" aria-hidden="true">&#8679;</div>
+            <span>Upload Desain</span>
+          </div>
+          <div class="beranda-step-line" aria-hidden="true"></div>
+
+          <div class="beranda-step-item">
+            <div class="beranda-step-icon" aria-hidden="true">&#128179;</div>
+            <span>Checkout</span>
+          </div>
+          <div class="beranda-step-line" aria-hidden="true"></div>
+
+          <div class="beranda-step-item">
+            <div class="beranda-step-icon" aria-hidden="true">&#128666;</div>
+            <span>Pengiriman/Diambil</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="beranda-more-section" aria-label="Produk Lainnya">
+      <div class="beranda-container">
+        <div class="beranda-more-header">
+          <a href="../produk/produk.html" class="beranda-view-all" id="berandaViewAllLink">Lihat Semua</a>
+        </div>
+
+        <div class="beranda-mini-grid">
+          <article class="beranda-mini-card" data-product="Kaos Polos" data-price="55000" data-category="Pakaian">
+            <a href="../produk_kaos_polos/produk_kaos_polos.html" class="beranda-mini-link">
+              <div class="beranda-mini-img"><img src="../asset/kaos-polos.jpeg" alt="Kaos Polos"></div>
+              <div class="beranda-mini-info">
+                <h3>Kaos Polos</h3>
+                <p class="beranda-price">Rp. 55.000</p>
+              </div>
+            </a>
+            <div class="beranda-mini-actions">
+              <a href="../keranjang/keranjang.html" class="beranda-cart-add sm" aria-label="Tambah Kaos Polos">&#128722;</a>
+              <a href="../produk_kaos_polos/produk_kaos_polos.html" class="beranda-order-now sm">Pesan Sekarang</a>
+            </div>
+          </article>
+
+          <article class="beranda-mini-card" data-product="Gantungan Kunci" data-price="15000" data-category="Tas &amp; Aksesoris">
+            <a href="../produk_gantungan_kunci/produk_gantungan_kunci.html" class="beranda-mini-link">
+              <div class="beranda-mini-img"><img src="../asset/gantungan-kunci.jpg" alt="Gantungan Kunci"></div>
+              <div class="beranda-mini-info">
+                <h3>Gantungan Kunci</h3>
+                <p class="beranda-price">Rp. 15.000</p>
+              </div>
+            </a>
+            <div class="beranda-mini-actions">
+              <a href="../keranjang/keranjang.html" class="beranda-cart-add sm" aria-label="Tambah Gantungan Kunci">&#128722;</a>
+              <a href="../produk_gantungan_kunci/produk_gantungan_kunci.html" class="beranda-order-now sm">Pesan Sekarang</a>
+            </div>
+          </article>
+
+          <article class="beranda-mini-card" data-product="Buku Catatan Hard Cover" data-price="35000" data-category="ATK">
+            <a href="../produk_buku_catatan/produk_buku_catatan.html" class="beranda-mini-link">
+              <div class="beranda-mini-img"><img src="../asset/buku.jpg" alt="Buku Catatan Hard Cover"></div>
+              <div class="beranda-mini-info">
+                <h3>Buku Catatan Hard Cover</h3>
+                <p class="beranda-price">Rp. 35.000</p>
+              </div>
+            </a>
+            <div class="beranda-mini-actions">
+              <a href="../keranjang/keranjang.html" class="beranda-cart-add sm" aria-label="Tambah Buku Catatan Hard Cover">&#128722;</a>
+              <a href="../produk_buku_catatan/produk_buku_catatan.html" class="beranda-order-now sm">Pesan Sekarang</a>
+            </div>
+          </article>
+
+          <article class="beranda-mini-card" data-product="Mug Enamel" data-price="25000" data-category="Peralatan Minum &amp; Makanan">
+            <a href="../produk_mug_enamel/produk_mug_enamel.html" class="beranda-mini-link">
+              <div class="beranda-mini-img"><img src="../asset/mug.jpeg" alt="Mug Enamel"></div>
+              <div class="beranda-mini-info">
+                <h3>Mug Enamel</h3>
+                <p class="beranda-price">Rp. 25.000</p>
+              </div>
+            </a>
+            <div class="beranda-mini-actions">
+              <a href="../keranjang/keranjang.html" class="beranda-cart-add sm" aria-label="Tambah Mug Enamel">&#128722;</a>
+              <a href="../produk_mug_enamel/produk_mug_enamel.html" class="beranda-order-now sm">Pesan Sekarang</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="beranda-footer" id="berandaFooter">
+    <div class="beranda-container beranda-footer-grid">
+      <div class="beranda-footer-brand">
+        <a href="beranda.html" class="beranda-footer-logo" aria-label="Karsa Merch">
+          <img src="../asset/logo.png" alt="Logo Karsa Merch" class="beranda-footer-logo-img">
+        </a>
+        <p>Karsa Merch adalah layanan digital printing online terpercaya yang melayani berbagai kebutuhan cetak Anda dengan kualitas terbaik dan harga terjangkau.</p>
+      </div>
+
+      <div class="beranda-footer-col">
+        <h4>Kategori Produk</h4>
+        <ul>
+          <li><a href="../produk/produk.html?kategori=pakaian">Pakaian</a></li>
+          <li><a href="../produk/produk.html?kategori=tas-aksesoris">Tas &amp; Aksesoris</a></li>
+          <li><a href="../produk/produk.html?kategori=peralatan-minum-makanan">Peralatan Minum &amp; Makanan</a></li>
+          <li><a href="../produk/produk.html?kategori=atk">ATK</a></li>
+        </ul>
+      </div>
+
+      <div class="beranda-footer-col">
+        <h4>Layanan Pelanggan</h4>
+        <ul>
+          <li><a href="beranda.html">Cara Order</a></li>
+          <li><a href="beranda.html">Panduan Desain</a></li>
+          <li><a href="beranda.html">Syarat &amp; Ketentuan</a></li>
+          <li><a href="beranda.html">Kebijakan Privasi</a></li>
+          <li><a href="beranda.html">FAQ</a></li>
+          <li><a href="../pesanan_saya/pesanan_saya.html">Lacak Pesanan</a></li>
+          <li><a href="#berandaFooter">Hubungi Kami</a></li>
+        </ul>
+      </div>
+
+      <div class="beranda-footer-col">
+        <h4>Tentang Kami</h4>
+        <ul>
+          <li><a href="beranda.html">Tentang Perusahaan</a></li>
+          <li><a href="#berandaFooter">Cabang Lokasi</a></li>
+          <li><a href="beranda.html">Blog</a></li>
+          <li><a href="beranda.html">Karir</a></li>
+        </ul>
+        <h4 class="beranda-sub-heading">Jam Layanan</h4>
+        <p class="beranda-footer-note">Senin - Jumat:<br>08.00 - 20.00</p>
+        <p class="beranda-footer-note">Sabtu - Minggu:<br>09.00 - 20.00</p>
+        <p class="beranda-footer-note">Libur Nasional<br>Tetap Buka</p>
+      </div>
+
+      <div class="beranda-footer-col">
+        <h4>Hubungi Kami</h4>
+        <p class="beranda-footer-note">- Karsa Merch Malang<br>Jl. Suropati Purwantoro, Blimbing</p>
+        <p class="beranda-footer-note">- 081234567890</p>
+        <p class="beranda-payment-label">Metode Pembayaran</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../karsa_app.js"></script>
+  <script src="beranda.js"></script>
+</body>
+</html>
