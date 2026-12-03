@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADMIN_OS — Kelola Transaksi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="transaksi.css">
+</head>
+<body>
+    <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+    <div class="row dashboard-wrapper">
+        <aside id="sidebarPanel" class="col-2 sidebar col-no-pad" aria-label="Sidebar Navigasi">
+            <div class="sidebar-top">
+                <div class="brand">
+                    <div class="logo-box" aria-hidden="true"><span>A</span></div>
+                    <span class="brand-text">ADMIN_OS</span>
+                    <button type="button" id="btnCloseSidebarMobile" class="mobile-close-btn" aria-label="Tutup menu">&times;</button>
+                </div>
+
+                <nav class="menu-nav" aria-label="Navigasi Utama">
+                    <ul class="menu-list">
+                        <li>
+                            <a href="../laporan-keuangan/laporan-keuangan.html" class="menu-item">
+                                <span class="menu-icon"><img src="../assets/chart-pie.png" alt="" width="18" height="18"></span>
+                                <span class="menu-label">Laporan Keuangan</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="../akun-pelanggan/akun-pelanggan.html" class="menu-item">
+                                <span class="menu-icon"><img src="../assets/users.png" alt="" width="18" height="18"></span>
+                                <span class="menu-label">Akun Pelanggan</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="../produk/produk.html" class="menu-item">
+                                <span class="menu-icon"><img src="../assets/package.png" alt="" width="18" height="18"></span>
+                                <span class="menu-label">Produk</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="../transaksi/transaksi.html" class="menu-item active" aria-current="page">
+                                <span class="menu-icon"><img src="../assets/credit-card-active.png" alt="" width="18" height="18"></span>
+                                <span class="menu-label">Transaksi</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="../pesanan/pesanan.html" class="menu-item">
+                                <span class="menu-icon"><img src="../assets/clipboard.png" alt="" width="18" height="18"></span>
+                                <span class="menu-label">Pesanan</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+
+            <div class="sidebar-footer">
+                <hr class="sidebar-divider">
+                <div class="sidebar-profile-row">
+                    <button type="button" id="btnBukaLogin" class="user-profile" title="Ganti akun atau lihat sesi">
+                        <img src="../assets/avatar.png" alt="Avatar Operator Admin" class="avatar-img" width="34" height="34">
+                        <div class="user-meta">
+                            <span id="namaOperator" class="user-name">Operator Admin</span>
+                            <span id="idOperator" class="user-id">ID: #77218</span>
+                        </div>
+                    </button>
+                    <button type="button" id="btnLogout" class="btn-logout" title="Keluar dari akun" aria-label="Keluar dari akun">
+                        <img src="../assets/logout.png" alt="Keluar" width="16" height="16">
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <div class="col-10 content-area col-no-pad">
+            <header class="top-header">
+                <div class="header-left">
+                    <button type="button" id="btnMenuMobile" class="hamburger-btn" aria-label="Buka menu navigasi">
+                        <span></span><span></span><span></span>
+                    </button>
+                    <div class="title-and-breadcrumb">
+                        <div class="breadcrumb">
+                            <span>Dashboard</span>
+                            <span>/</span>
+                            <span>Transaksi</span>
+                        </div>
+                        <h1 class="page-title">Kelola Transaksi</h1>
+                    </div>
+                </div>
+                 
+                <div class="status-indicator" role="status">
+                    <img src="../assets/status-dot.png" alt="" width="8" height="8">
+                    <span>Sistem Normal</span>
+                </div>
+            </header>
+
+            <main class="main-content">
+
+                <!-- Summary Row (3 x col-4) -->
+                <div class="row tx-kpi-row">
+                    <div class="col-4 tx-kpi-col">
+                        <div class="tx-kpi-widget">
+                            <p class="tx-kpi-label">TRANSAKSI SUKSES</p>
+                            <div class="tx-val-row">
+                                <p id="kpiTxSukses" class="tx-kpi-value">0 Transaksi</p>
+                                <span id="badgeTxSukses" class="tx-kpi-badge">Rp 0</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-4 tx-kpi-col">
+                        <div class="tx-kpi-widget">
+                            <p class="tx-kpi-label">MENUNGGU PEMBAYARAN</p>
+                            <div class="tx-val-row">
+                                <p id="kpiTxMenunggu" class="tx-kpi-value">0 Transaksi</p>
+                                <span id="badgeTxMenunggu" class="tx-kpi-badge">Rp 0</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-4 tx-kpi-col">
+                        <div class="tx-kpi-widget">
+                            <p class="tx-kpi-label">PENGAJUAN REFUND</p>
+                            <div class="tx-val-row">
+                                <p id="kpiTxRefund" class="tx-kpi-value">0 Kasus</p>
+                                <span id="badgeTxRefund" class="tx-kpi-badge">Rp 0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-bar">
+                    <div class="left-actions">
+                        <input type="text" id="searchTransaksi" class="search-input" placeholder="Cari ID Transaksi atau pelanggan...">
+                        <div class="select-wrapper">
+                            <img src="../assets/calendar.png" alt="" class="select-icon-left" width="16" height="16">
+                            <select id="filterTanggalTransaksi" class="filter-select has-left-icon" aria-label="Filter Tanggal">
+                                <option value="semua">Tanggal: Semua</option>
+                                <option value="24 Okt 2026">24 Okt 2026</option>
+                                <option value="23 Okt 2026">23 Okt 2026</option>
+                                <option value="22 Okt 2026">22 Okt 2026</option>
+                            </select>
+                        </div>
+                        <div class="select-wrapper">
+                            <select id="filterMetodeTransaksi" class="filter-select" aria-label="Filter Metode Transaksi">
+                                <option value="semua">Metode: Semua</option>
+                                <option value="Transfer Bank">Transfer Bank</option>
+                                <option value="E-Wallet (GoPay)">E-Wallet (GoPay)</option>
+                                <option value="Kartu Kredit">Kartu Kredit</option>
+                                <option value="QRIS">QRIS</option>
+                            </select>
+                        </div>
+                        <div class="select-wrapper">
+                            <select id="sortTransaksi" class="filter-select" aria-label="Urutkan Transaksi">
+                                <option value="default">Urutkan: Default</option>
+                                <option value="total-desc">Total: Terbesar</option>
+                                <option value="total-asc">Total: Terkecil</option>
+                                <option value="pelanggan-asc">Pelanggan: A - Z</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="data-card">
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th class="col-no">NO</th>
+                                    <th class="text-left">ID TRANS</th>
+                                    <th class="text-left">TANGGAL WAKTU</th>
+                                    <th class="text-left">PELANGGAN</th>
+                                    <th class="text-left">METODE BAYAR</th>
+                                    <th class="text-right">TOTAL (RP)</th>
+                                    <th class="text-center">STATUS</th>
+                                    <th class="text-right">AKSI</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbodyTransaksi">
+                                <tr class="data-row" data-id="TX-44091" data-waktu="24 Okt 2026 10:45" data-pelanggan="Rendra Kusuma" data-metode="Transfer Bank" data-total="3550000" data-status="Selesai">
+                                    <td class="col-no">1</td>
+                                    <td class="text-left cell-primary num-cell">TX-44091</td>
+                                    <td class="text-left cell-muted num-cell">24 Okt 2026 10:45</td>
+                                    <td class="text-left cell-semibold">Rendra Kusuma</td>
+                                    <td class="text-left cell-muted">Transfer Bank</td>
+                                    <td class="text-right cell-semibold num-cell">Rp 3.550.000</td>
+                                    <td class="text-center col-status"><span class="status-pill pill-positive">Selesai</span></td>
+                                    <td class="text-right"><div class="action-group"><button type="button" class="btn-outline btn-detail">Detail</button><button type="button" class="btn-soft btn-refund">Refund</button></div></td>
+                                </tr>
+                                <tr class="data-row" data-id="TX-44092" data-waktu="24 Okt 2026 10:12" data-pelanggan="Budi Santoso" data-metode="QRIS" data-total="1250000" data-status="Selesai">
+                                    <td class="col-no">2</td>
+                                    <td class="text-left cell-primary num-cell">TX-44092</td>
+                                    <td class="text-left cell-muted num-cell">24 Okt 2026 10:12</td>
+                                    <td class="text-left cell-semibold">Budi Santoso</td>
+                                    <td class="text-left cell-muted">QRIS</td>
+                                    <td class="text-right cell-semibold num-cell">Rp 1.250.000</td>
+                                    <td class="text-center col-status"><span class="status-pill pill-positive">Selesai</span></td>
+                                    <td class="text-right"><div class="action-group"><button type="button" class="btn-outline btn-detail">Detail</button><button type="button" class="btn-soft btn-refund">Refund</button></div></td>
+                                </tr>
+                                <tr class="data-row" data-id="TX-44093" data-waktu="24 Okt 2026 09:12" data-pelanggan="Amalia Siregar" data-metode="E-Wallet (GoPay)" data-total="150000" data-status="Menunggu">
+                                    <td class="col-no">3</td>
+                                    <td class="text-left cell-primary num-cell">TX-44093</td>
+                                    <td class="text-left cell-muted num-cell">24 Okt 2026 09:12</td>
+                                    <td class="text-left cell-semibold">Amalia Siregar</td>
+                                    <td class="text-left cell-muted">E-Wallet (GoPay)</td>
+                                    <td class="text-right cell-semibold num-cell">Rp 150.000</td>
+                                    <td class="text-center col-status"><span class="status-pill pill-warning">Menunggu</span></td>
+                                    <td class="text-right"><div class="action-group"><button type="button" class="btn-outline btn-detail">Detail</button></div></td>
+                                </tr>
+                                <tr class="data-row" data-id="TX-44094" data-waktu="23 Okt 2026 18:30" data-pelanggan="Hendra Wijaya" data-metode="Kartu Kredit" data-total="1200000" data-status="Refund">
+                                    <td class="col-no">4</td>
+                                    <td class="text-left cell-primary num-cell">TX-44094</td>
+                                    <td class="text-left cell-muted num-cell">23 Okt 2026 18:30</td>
+                                    <td class="text-left cell-semibold">Hendra Wijaya</td>
+                                    <td class="text-left cell-muted">Kartu Kredit</td>
+                                    <td class="text-right cell-semibold num-cell">Rp 1.200.000</td>
+                                    <td class="text-center col-status"><span class="status-pill pill-negative">Refund</span></td>
+                                    <td class="text-right"><div class="action-group"><button type="button" class="btn-outline btn-detail">Detail</button></div></td>
+                                </tr>
+                                <tr class="data-row" data-id="TX-44095" data-waktu="23 Okt 2026 16:10" data-pelanggan="Diana Kartika" data-metode="Transfer Bank" data-total="1750000" data-status="Selesai">
+                                    <td class="col-no">5</td>
+                                    <td class="text-left cell-primary num-cell">TX-44095</td>
+                                    <td class="text-left cell-muted num-cell">23 Okt 2026 16:10</td>
+                                    <td class="text-left cell-semibold">Diana Kartika</td>
+                                    <td class="text-left cell-muted">Transfer Bank</td>
+                                    <td class="text-right cell-semibold num-cell">Rp 1.750.000</td>
+                                    <td class="text-center col-status"><span class="status-pill pill-positive">Selesai</span></td>
+                                    <td class="text-right"><div class="action-group"><button type="button" class="btn-outline btn-detail">Detail</button><button type="button" class="btn-soft btn-refund">Refund</button></div></td>
+                                </tr>
+                                <tr class="data-row" data-id="TX-44096" data-waktu="22 Okt 2026 13:45" data-pelanggan="Aqila Maulida" data-metode="QRIS" data-total="1950000" data-status="Selesai">
+                                    <td class="col-no">6</td>
+                                    <td class="text-left cell-primary num-cell">TX-44096</td>
+                                    <td class="text-left cell-muted num-cell">22 Okt 2026 13:45</td>
+                                    <td class="text-left cell-semibold">Aqila Maulida</td>
+                                    <td class="text-left cell-muted">QRIS</td>
+                                    <td class="text-right cell-semibold num-cell">Rp 1.950.000</td>
+                                    <td class="text-center col-status"><span class="status-pill pill-positive">Selesai</span></td>
+                                    <td class="text-right"><div class="action-group"><button type="button" class="btn-outline btn-detail">Detail</button><button type="button" class="btn-soft btn-refund">Refund</button></div></td>
+                                </tr>
+                                <tr class="data-row" data-id="TX-44097" data-waktu="22 Okt 2026 10:30" data-pelanggan="Bianca Sindiatani" data-metode="E-Wallet (GoPay)" data-total="890000" data-status="Menunggu">
+                                    <td class="col-no">7</td>
+                                    <td class="text-left cell-primary num-cell">TX-44097</td>
+                                    <td class="text-left cell-muted num-cell">22 Okt 2026 10:30</td>
+                                    <td class="text-left cell-semibold">Bianca Sindiatani</td>
+                                    <td class="text-left cell-muted">E-Wallet (GoPay)</td>
+                                    <td class="text-right cell-semibold num-cell">Rp 890.000</td>
+                                    <td class="text-center col-status"><span class="status-pill pill-warning">Menunggu</span></td>
+                                    <td class="text-right"><div class="action-group"><button type="button" class="btn-outline btn-detail">Detail</button></div></td>
+                                </tr>
+                                <tr id="barisKosongTransaksi" style="display: none;">
+                                    <td colspan="8" class="empty-row">Data transaksi tidak ditemukan.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="pagination-bar">
+                        <div class="pagination-left">
+                            <p id="infoTransaksi" class="pagination-info"></p>
+                            <select id="perPageTransaksi" class="per-page-select" aria-label="Jumlah data per halaman">
+                                <option value="5" selected>5 / halaman</option>
+                                <option value="10">10 / halaman</option>
+                                <option value="20">20 / halaman</option>
+                            </select>
+                        </div>
+                        <div id="paginasiTransaksi" class="page-numbers"></div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <div id="loginModal" class="login-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="loginHeading">
+        <button type="button" id="btnTutupLogin" class="login-close-btn" aria-label="Tutup halaman login">
+            <img src="../assets/close-outline.png" alt="Tutup" width="44" height="44">
+        </button>
+        <div class="login-card">
+            <div class="login-brand-row"><span class="login-brand-mark">A</span><span class="login-brand-name">ADMIN_OS</span></div>
+            <h2 id="loginHeading" class="login-title">Masukkan ke Akun Anda</h2>
+            <p class="login-subtitle">Masukkan email dan password untuk melanjutkan</p>
+            <form id="formLogin" novalidate>
+                <div class="login-form-row">
+                    <label for="loginEmail" class="login-label">Email</label>
+                    <input type="email" id="loginEmail" class="login-input" placeholder="admin@adminos.id" value="admin@adminos.id" autocomplete="email" required>
+                </div>
+                <div class="login-form-row">
+                    <label for="loginPassword" class="login-label">Password</label>
+                    <div class="password-input-wrap">
+                        <input type="password" id="loginPassword" class="login-input" placeholder="Masukkan password" value="admin123" autocomplete="current-password" required>
+                        <button type="button" id="btnTogglePassword" class="password-toggle-btn">Tampilkan</button>
+                    </div>
+                </div>
+                <button type="submit" class="login-submit-btn">Masuk</button>
+                <p id="loginFeedback" class="login-feedback" role="alert"></p>
+            </form>
+        </div>
+    </div>
+
+    <div id="detailModal" class="detail-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+        <div class="detail-card">
+            <div class="detail-header">
+                <h3 id="detailTitle">Detail Informasi</h3>
+                <button type="button" id="btnTutupDetail" class="detail-close" aria-label="Tutup">&times;</button>
+            </div>
+            <div id="detailBody" class="detail-body"></div>
+            <div class="detail-footer"><button type="button" id="btnOkDetail" class="btn-dark">Tutup</button></div>
+        </div>
+    </div>
+
+    <div id="formModal" class="detail-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="formModalTitle">
+        <div class="detail-card modal-card-md">
+            <div class="detail-header">
+                <h3 id="formModalTitle">Form Data</h3>
+                <button type="button" id="btnTutupFormModal" class="detail-close" aria-label="Tutup">&times;</button>
+            </div>
+            <form id="dynamicModalForm" novalidate>
+                <div id="formModalBody" class="modal-form-body"></div>
+                <p id="formModalError" class="form-error-msg" role="alert"></p>
+                <div class="detail-footer modal-footer-gap">
+                    <button type="button" id="btnBatalFormModal" class="btn-outline-lg">Batal</button>
+                    <button type="submit" id="btnSimpanFormModal" class="btn-primary">Simpan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="confirmModal" class="detail-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+        <div class="detail-card">
+            <div class="detail-header">
+                <h3 id="confirmTitle">Konfirmasi Aksi</h3>
+                <button type="button" id="btnTutupConfirm" class="detail-close" aria-label="Tutup">&times;</button>
+            </div>
+            <div class="detail-body"><p id="confirmMessage" class="confirm-message"></p></div>
+            <div class="detail-footer modal-footer-gap">
+                <button type="button" id="btnBatalConfirm" class="btn-outline-lg">Batal</button>
+                <button type="button" id="btnOkConfirm" class="btn-danger">Ya, Lanjutkan</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+    <script src="../karsa-bridge.js"></script>
+    <script src="transaksi.js"></script>
+</body>
+</html>

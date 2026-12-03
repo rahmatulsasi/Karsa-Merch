@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADMIN_OS — Kelola Produk</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="produk.css">
+</head>
+<body>
+    <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+    <div class="row dashboard-wrapper">
+        <aside id="sidebarPanel" class="col-2 sidebar col-no-pad" aria-label="Sidebar Navigasi">
+            <div class="sidebar-top">
+                <div class="brand">
+                    <div class="logo-box" aria-hidden="true"><span>A</span></div>
+                    <span class="brand-text">ADMIN_OS</span>
+                    <button type="button" id="btnCloseSidebarMobile" class="mobile-close-btn" aria-label="Tutup menu">&times;</button>
+                </div>
+
+                <nav class="menu-nav" aria-label="Navigasi Utama">
+                    <ul class="menu-list">
+                        <li>
+                            <a href="../laporan-keuangan/laporan-keuangan.html" class="menu-item">
+                                <span class="menu-icon"><img src="../assets/chart-pie.png" alt="" width="18" height="18"></span>
+                                <span class="menu-label">Laporan Keuangan</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="../akun-pelanggan/akun-pelanggan.html" class="menu-item">
+                                <span class="menu-icon"><img src="../assets/users.png" alt="" width="18" height="18"></span>
+                                <span class="menu-label">Akun Pelanggan</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="../produk/produk.html" class="menu-item active" aria-current="page">
+                                <span class="menu-icon"><img src="../assets/package-active.png" alt="" width="18" height="18"></span>
+                                <span class="menu-label">Produk</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="../transaksi/transaksi.html" class="menu-item">
+                                <span class="menu-icon"><img src="../assets/credit-card.png" alt="" width="18" height="18"></span>
+                                <span class="menu-label">Transaksi</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="../pesanan/pesanan.html" class="menu-item">
+                                <span class="menu-icon"><img src="../assets/clipboard.png" alt="" width="18" height="18"></span>
+                                <span class="menu-label">Pesanan</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+
+            <div class="sidebar-footer">
+                <hr class="sidebar-divider">
+                <div class="sidebar-profile-row">
+                    <button type="button" id="btnBukaLogin" class="user-profile" title="Ganti akun atau lihat sesi">
+                        <img src="../assets/avatar.png" alt="Avatar Operator Admin" class="avatar-img" width="34" height="34">
+                        <div class="user-meta">
+                            <span id="namaOperator" class="user-name">Operator Admin</span>
+                            <span id="idOperator" class="user-id">ID: #77218</span>
+                        </div>
+                    </button>
+                    <button type="button" id="btnLogout" class="btn-logout" title="Keluar dari akun" aria-label="Keluar dari akun">
+                        <img src="../assets/logout.png" alt="Keluar" width="16" height="16">
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <div class="col-10 content-area col-no-pad">
+            <header class="top-header">
+                <div class="header-left">
+                    <button type="button" id="btnMenuMobile" class="hamburger-btn" aria-label="Buka menu navigasi">
+                        <span></span><span></span><span></span>
+                    </button>
+                    <div class="title-and-breadcrumb">
+                        <div class="breadcrumb">
+                            <span>Dashboard</span>
+                            <span>/</span>
+                            <span>Katalog Produk</span>
+                        </div>
+                        <h1 class="page-title">Kelola Produk</h1>
+                    </div>
+                </div>
+                 
+                <div class="status-indicator" role="status">
+                    <img src="../assets/status-dot.png" alt="" width="8" height="8">
+                    <span>Sistem Normal</span>
+                </div>
+
+            </header>
+
+            <main class="main-content">
+
+                <div class="action-bar">
+                    <div class="left-actions">
+                        <input type="text" id="searchProduk" class="search-input" placeholder="Cari nama atau kode produk...">
+                        <div class="select-wrapper">
+                            <select id="filterKategoriProduk" class="filter-select" aria-label="Filter Kategori Produk">
+                                <option value="semua">Kategori: Semua</option>
+                                <option value="Kipas">Kategori: Kipas</option>
+                                <option value="ATK">Kategori: ATK</option>
+                                <option value="GYM">Kategori: GYM</option>
+                                <option value="Serbaguna">Kategori: Serbaguna</option>
+                                <option value="Baju">Kategori: Baju</option>
+                                <option value="Aksesoris">Kategori: Aksesoris</option>
+                                <option value="Pecah Belah">Kategori: Pecah Belah</option>
+                                <option value="Kotak Makan">Kategori: Kotak Makan</option>
+                            </select>
+                        </div>
+                        <div class="select-wrapper">
+                            <select id="filterStokProduk" class="filter-select" aria-label="Filter Ketersediaan Stok">
+                                <option value="semua">Stok: Semua</option>
+                                <option value="Tersedia">Stok: Tersedia</option>
+                                <option value="Habis">Stok: Tidak Tersedia</option>
+                            </select>
+                        </div>
+                        <div class="select-wrapper">
+                            <select id="sortProduk" class="filter-select" aria-label="Urutkan Produk">
+                                <option value="default">Urutkan: Default</option>
+                                <option value="nama-asc">Nama: A - Z</option>
+                                <option value="nama-desc">Nama: Z - A</option>
+                                <option value="harga-asc">Harga: Termurah</option>
+                                <option value="harga-desc">Harga: Termahal</option>
+                                <option value="stok-desc">Stok: Terbanyak</option>
+                                <option value="stok-asc">Stok: Tersedikit</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="right-actions">
+                        <button type="button" id="btnTambahProduk" class="btn-primary">+ Tambah Produk</button>
+                    </div>
+                </div>
+
+                <div class="data-card">
+                    <div class="table-responsive">
+                        <table class="data-table table-produk">
+                            <thead>
+                                <tr>
+                                    <th class="col-no">NO</th>
+                                    <th class="text-left">KODE</th>
+                                    <th class="text-left">NAMA PRODUK</th>
+                                    <th class="text-left">KATEGORI</th>
+                                    <th class="text-right">STOK</th>
+                                    <th class="text-right">HARGA (RP)</th>
+                                    <th class="text-center">STATUS</th>
+                                    <th class="text-right">AKSI</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbodyProduk">
+                                <tr class="data-row" data-kode="PRD-901" data-nama="Karsa Kipas Lipat" data-kategori="Kipas" data-stok="500" data-harga="8500000">
+                                    <td class="col-no">1</td>
+                                    <td class="text-left cell-primary num-cell col-kode">PRD-901</td>
+                                    <td class="text-left cell-semibold col-nama">Karsa Kipas Lipat</td>
+                                    <td class="text-left cell-muted col-kategori">Kipas</td>
+                                    <td class="text-right cell-muted num-cell col-stok">500 Unit</td>
+                                    <td class="text-right cell-semibold num-cell col-harga">Rp 8.500.000</td>
+                                    <td class="text-center col-status"><span class="status-pill pill-positive">Tersedia</span></td>
+                                    <td class="text-right"><div class="action-group"><button type="button" class="btn-outline btn-edit">Edit</button><button type="button" class="btn-outline-danger btn-hapus">Hapus</button></div></td>
+                                </tr>
+                                <tr class="data-row" data-kode="PRD-902" data-nama="Karsa Pulpen Metal" data-kategori="ATK" data-stok="24" data-harga="500000">
+                                    <td class="col-no">2</td>
+                                    <td class="text-left cell-primary num-cell col-kode">PRD-902</td>
+                                    <td class="text-left cell-semibold col-nama">Karsa Pulpen Metal</td>
+                                    <td class="text-left cell-muted col-kategori">ATK</td>
+                                    <td class="text-right cell-muted num-cell col-stok">24 Unit</td>
+                                    <td class="text-right cell-semibold num-cell col-harga">Rp 500.000</td>
+                                    <td class="text-center col-status"><span class="status-pill pill-positive">Tersedia</span></td>
+                                    <td class="text-right"><div class="action-group"><button type="button" class="btn-outline btn-edit">Edit</button><button type="button" class="btn-outline-danger btn-hapus">Hapus</button></div></td>
+                                </tr>
+                                <tr class="data-row" data-kode="PRD-903" data-nama="Document Folder" data-kategori="ATK" data-stok="44" data-harga="700000">
+                                    <td class="col-no">3</td>
+                                    <td class="text-left cell-primary num-cell col-kode">PRD-903</td>
+                                    <td class="text-left cell-semibold col-nama">Document Folder</td>
+                                    <td class="text-left cell-muted col-kategori">ATK</td>
+                                    <td class="text-right cell-muted num-cell col-stok">44 Unit</td>
+                                    <td class="text-right cell-semibold num-cell col-harga">Rp 700.000</td>
+                                    <td class="text-center col-status"><span class="status-pill pill-positive">Tersedia</span></td>
+                                    <td class="text-right"><div class="action-group"><button type="button" class="btn-outline btn-edit">Edit</button><button type="button" class="btn-outline-danger btn-hapus">Hapus</button></div></td>
+                                </tr>
+                                <tr class="data-row" data-kode="PRD-904" data-nama="Karsa Handuk Terry" data-kategori="GYM" data-stok="94" data-harga="1100000">
+                                    <td class="col-no">4</td>
+                                    <td class="text-left cell-primary num-cell col-kode">PRD-904</td>
+                                    <td class="text-left cell-semibold col-nama">Karsa Handuk Terry</td>
+                                    <td class="text-left cell-muted col-kategori">GYM</td>
+                                    <td class="text-right cell-muted num-cell col-stok">94 Unit</td>
+                                    <td class="text-right cell-semibold num-cell col-harga">Rp 1.100.000</td>
+                                    <td class="text-center col-status"><span class="status-pill pill-positive">Tersedia</span></td>
+                                    <td class="text-right"><div class="action-group"><button type="button" class="btn-outline btn-edit">Edit</button><button type="button" class="btn-outline-danger btn-hapus">Hapus</button></div></td>
+                                </tr>
+                                <tr class="data-row" data-kode="PRD-905" data-nama="Karsa Kaos Polos" data-kategori="Baju" data-stok="34" data-harga="400000">
+                                    <td class="col-no">5</td>
+                                    <td class="text-left cell-primary num-cell col-kode">PRD-905</td>
+                                    <td class="text-left cell-semibold col-nama">Karsa Kaos Polos</td>
+                                    <td class="text-left cell-muted col-kategori">Baju</td>
+                                    <td class="text-right cell-muted num-cell col-stok">34 Unit</td>
+                                    <td class="text-right cell-semibold num-cell col-harga">Rp 400.000</td>
+                                    <td class="text-center col-status"><span class="status-pill pill-positive">Tersedia</span></td>
+                                    <td class="text-right"><div class="action-group"><button type="button" class="btn-outline btn-edit">Edit</button><button type="button" class="btn-outline-danger btn-hapus">Hapus</button></div></td>
+                                </tr>
+                                <tr class="data-row" data-kode="PRD-906" data-nama="Karsa Mug Enamel" data-kategori="Pecah Belah" data-stok="87" data-harga="980000">
+                                    <td class="col-no">6</td>
+                                    <td class="text-left cell-primary num-cell col-kode">PRD-906</td>
+                                    <td class="text-left cell-semibold col-nama">Karsa Mug Enamel</td>
+                                    <td class="text-left cell-muted col-kategori">Pecah Belah</td>
+                                    <td class="text-right cell-muted num-cell col-stok">87 Unit</td>
+                                    <td class="text-right cell-semibold num-cell col-harga">Rp 980.000</td>
+                                    <td class="text-center col-status"><span class="status-pill pill-positive">Tersedia</span></td>
+                                    <td class="text-right"><div class="action-group"><button type="button" class="btn-outline btn-edit">Edit</button><button type="button" class="btn-outline-danger btn-hapus">Hapus</button></div></td>
+                                </tr>
+                                <tr class="data-row" data-kode="PRD-907" data-nama="Karsa Kotak Bekal" data-kategori="Kotak Makan" data-stok="0" data-harga="400000">
+                                    <td class="col-no">7</td>
+                                    <td class="text-left cell-primary num-cell col-kode">PRD-907</td>
+                                    <td class="text-left cell-semibold col-nama">Karsa Kotak Bekal</td>
+                                    <td class="text-left cell-muted col-kategori">Kotak Makan</td>
+                                    <td class="text-right col-stok-habis num-cell col-stok">0 Unit</td>
+                                    <td class="text-right cell-semibold num-cell col-harga">Rp 400.000</td>
+                                    <td class="text-center col-status"><span class="status-pill pill-negative">Habis</span></td>
+                                    <td class="text-right"><div class="action-group"><button type="button" class="btn-outline btn-edit">Edit</button><button type="button" class="btn-outline-danger btn-hapus">Hapus</button></div></td>
+                                </tr>
+                                <tr class="data-row" data-kode="PRD-908" data-nama="Karsa Tote Bag Kanvas" data-kategori="Serbaguna" data-stok="0" data-harga="760000">
+                                    <td class="col-no">8</td>
+                                    <td class="text-left cell-primary num-cell col-kode">PRD-908</td>
+                                    <td class="text-left cell-semibold col-nama">Karsa Tote Bag Kanvas</td>
+                                    <td class="text-left cell-muted col-kategori">Serbaguna</td>
+                                    <td class="text-right col-stok-habis num-cell col-stok">0 Unit</td>
+                                    <td class="text-right cell-semibold num-cell col-harga">Rp 760.000</td>
+                                    <td class="text-center col-status"><span class="status-pill pill-negative">Habis</span></td>
+                                    <td class="text-right"><div class="action-group"><button type="button" class="btn-outline btn-edit">Edit</button><button type="button" class="btn-outline-danger btn-hapus">Hapus</button></div></td>
+                                </tr>
+                                <tr id="barisKosongProduk" style="display: none;">
+                                    <td colspan="8" class="empty-row">Produk tidak ditemukan.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <template id="templateBarisProduk">
+                            <tr class="data-row">
+                                <td class="col-no"></td>
+                                <td class="text-left cell-primary num-cell col-kode"></td>
+                                <td class="text-left cell-semibold col-nama"></td>
+                                <td class="text-left cell-muted col-kategori"></td>
+                                <td class="text-right cell-muted num-cell col-stok"></td>
+                                <td class="text-right cell-semibold num-cell col-harga"></td>
+                                <td class="text-center col-status"><span class="status-pill pill-positive"></span></td>
+                                <td class="text-right"><div class="action-group"><button type="button" class="btn-outline btn-edit">Edit</button><button type="button" class="btn-outline-danger btn-hapus">Hapus</button></div></td>
+                            </tr>
+                        </template>
+                    </div>
+
+                    <div class="pagination-bar">
+                        <div class="pagination-left">
+                            <p id="infoProduk" class="pagination-info"></p>
+                            <select id="perPageProduk" class="per-page-select" aria-label="Jumlah data per halaman">
+                                <option value="5" selected>5 / halaman</option>
+                                <option value="10">10 / halaman</option>
+                                <option value="20">20 / halaman</option>
+                            </select>
+                        </div>
+                        <div id="paginasiProduk" class="page-numbers"></div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Modal Login (Tampilan di HTML) -->
+    <div id="loginModal" class="login-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="loginHeading">
+        <button type="button" id="btnTutupLogin" class="login-close-btn" aria-label="Tutup halaman login">
+            <img src="../assets/close-outline.png" alt="Tutup" width="44" height="44">
+        </button>
+        <div class="login-card">
+            <div class="login-brand-row"><span class="login-brand-mark">A</span><span class="login-brand-name">ADMIN_OS</span></div>
+            <h2 id="loginHeading" class="login-title">Masukkan ke Akun Anda</h2>
+            <p class="login-subtitle">Masukkan email dan password untuk melanjutkan</p>
+            <form id="formLogin" novalidate>
+                <div class="login-form-row">
+                    <label for="loginEmail" class="login-label">Email</label>
+                    <input type="email" id="loginEmail" class="login-input" placeholder="admin@adminos.id" value="admin@adminos.id" autocomplete="email" required>
+                </div>
+                <div class="login-form-row">
+                    <label for="loginPassword" class="login-label">Password</label>
+                    <div class="password-input-wrap">
+                        <input type="password" id="loginPassword" class="login-input" placeholder="Masukkan password" value="admin123" autocomplete="current-password" required>
+                        <button type="button" id="btnTogglePassword" class="password-toggle-btn">Tampilkan</button>
+                    </div>
+                </div>
+                <button type="submit" class="login-submit-btn">Masuk</button>
+                <p id="loginFeedback" class="login-feedback" role="alert"></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Detail -->
+    <div id="detailModal" class="detail-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+        <div class="detail-card">
+            <div class="detail-header">
+                <h3 id="detailTitle">Detail Informasi</h3>
+                <button type="button" id="btnTutupDetail" class="detail-close" aria-label="Tutup">&times;</button>
+            </div>
+            <div id="detailBody" class="detail-body"></div>
+            <div class="detail-footer"><button type="button" id="btnOkDetail" class="btn-dark">Tutup</button></div>
+        </div>
+    </div>
+
+    <div id="formModal" class="detail-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="formModalTitle">
+        <div class="detail-card modal-card-md">
+            <div class="detail-header">
+                <h3 id="formModalTitle">Tambah Produk Baru</h3>
+                <button type="button" id="btnTutupFormModal" class="detail-close" aria-label="Tutup">&times;</button>
+            </div>
+            <form id="dynamicModalForm" novalidate>
+                <div id="formModalBody" class="modal-form-body">
+                    <div class="form-group">
+                        <label for="f_nama">Nama Produk</label>
+                        <input type="text" id="f_nama" class="form-control" placeholder="Contoh: Tumbler Stainless Karsa" required>
+                    </div>
+
+                    <div class="form-grid-2">
+                        <div class="form-group">
+                            <label for="f_kategori">Kategori</label>
+                            <select id="f_kategori" class="form-control">
+                                <option value="Pakaian">Pakaian</option>
+                                <option value="Tas & Aksesoris" selected>Tas &amp; Aksesoris</option>
+                                <option value="Peralatan Minum & Makanan">Peralatan Minum &amp; Makanan</option>
+                                <option value="ATK">ATK</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="f_gambar_preset">Foto Produk</label>
+                            <select id="f_gambar_preset" class="form-control">
+                                <option value="../asset/logo.png">Default / Logo Karsa (logo.png)</option>
+                                <option value="../asset/kipas.jpg">Kipas Tangan Lipat (kipas.jpg)</option>
+                                <option value="../asset/bolpoin.jpg">Bulpoin Metal (bolpoin.jpg)</option>
+                                <option value="../asset/kantong.jpg">Kantong Serbaguna (kantong.jpg)</option>
+                                <option value="../asset/handuk.jpg">Handuk (handuk.jpg)</option>
+                                <option value="../asset/kaos-polos.jpeg">Kaos Polos (kaos-polos.jpeg)</option>
+                                <option value="../asset/gantungan-kunci.jpg">Gantungan Kunci (gantungan-kunci.jpg)</option>
+                                <option value="../asset/buku.jpg">Buku Catatan (buku.jpg)</option>
+                                <option value="../asset/mug.jpeg">Mug Enamel (mug.jpeg)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-grid-2">
+                        <div class="form-group">
+                            <label for="f_harga">Harga (Rp)</label>
+                            <input type="number" id="f_harga" class="form-control" min="1" placeholder="Contoh: 45000" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="f_stok">Stok Tersedia</label>
+                            <input type="number" id="f_stok" class="form-control" min="0" value="25" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="f_deskripsi">Deskripsi Produk</label>
+                        <textarea id="f_deskripsi" class="form-control" rows="3" placeholder="Deskripsi singkat untuk halaman detail toko..."></textarea>
+                    </div>
+                </div>
+                <p id="formModalError" class="form-error-msg" role="alert"></p>
+                <div class="detail-footer modal-footer-gap">
+                    <button type="button" id="btnBatalFormModal" class="btn-outline-lg">Batal</button>
+                    <button type="submit" id="btnSimpanFormModal" class="btn-primary">Simpan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Konfirmasi -->
+    <div id="confirmModal" class="detail-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+        <div class="detail-card">
+            <div class="detail-header">
+                <h3 id="confirmTitle">Konfirmasi Aksi</h3>
+                <button type="button" id="btnTutupConfirm" class="detail-close" aria-label="Tutup">&times;</button>
+            </div>
+            <div class="detail-body"><p id="confirmMessage" class="confirm-message"></p></div>
+            <div class="detail-footer modal-footer-gap">
+                <button type="button" id="btnBatalConfirm" class="btn-outline-lg">Batal</button>
+                <button type="button" id="btnOkConfirm" class="btn-danger">Ya, Lanjutkan</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+    <script src="../karsa-bridge.js"></script>
+    <script src="produk.js"></script>
+</body>
+</html>
